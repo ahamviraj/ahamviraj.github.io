@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veeraj Dayal — Student Developer &amp; Vibe-Coder</title>
+  <meta name="description" content="Portfolio of Veeraj Dayal (ahamviraj) — Student Developer, Android & Web Developer, Python Developer, and Vibe-Coder from Lucknow, India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ahamviraj.github.io</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#now">Now</a>
+        <a href="#skills">Skills</a>
+        <a href="./cv.html" class="nav-cta">CV / PDF &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-top">
+        <img
+          src="https://github.com/ahamviraj.png?size=200"
+          alt="Veeraj Dayal GitHub avatar"
+          class="avatar"
+          width="84"
+          height="84"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <p class="eyebrow">Lucknow, Uttar Pradesh, India · Open Source &amp; Student Developer</p>
+          <h1 id="hero-name">Veeraj Dayal</h1>
+          <p class="role-line">Android &amp; Web Developer · Python Developer · Vibe-Coder</p>
+        </div>
+      </div>
+
+      <p class="hero-bio">
+        Independent student developer building practical software across native Android, Python computer vision, cross-platform networking, and AI-assisted web apps. I learn unfamiliar systems by shipping real tools—from mDNS file-sharing and gesture rigs to multi-module Jetpack Compose apps.
+      </p>
+
+      <div class="hero-actions">
+        <a href="./cv.html" class="btn btn-primary">View &amp; Print CV</a>
+        <a href="mailto:ahamviraj@gmail.com" class="btn btn-ghost">ahamviraj@gmail.com</a>
+        <div class="social-pills">
+          <a href="https://github.com/ahamviraj" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/ahamveeraj" target="_blank" rel="noopener noreferrer">X / @ahamveeraj</a>
+          <a href="https://instagram.com/static_viraj" target="_blank" rel="noopener noreferrer">IG / @static_viraj</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive GitHub Stats & Activity Strip -->
+    <section class="github-strip" aria-label="GitHub activity">
+      <div class="strip-head">
+        <span class="mono-label">LIVE GITHUB PULSE · @ahamviraj</span>
+        <a href="https://github.com/ahamviraj?tab=repositories" target="_blank" rel="noopener noreferrer" class="mono-link">All repositories &nearr;</a>
+      </div>
+      <div class="strip-grid" id="github-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="gh-repos">15+</span>
+          <span class="stat-label">Public Repos</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="gh-followers">—</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-box stat-recent">
+          <span class="stat-label">Recently Updated</span>
+          <div class="recent-list" id="gh-recent">
+            <span class="mono-muted">Loading latest pushes…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">01 / SELECTED WORK</p>
+          <h2>Projects &amp; Experiments</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="android" role="tab" aria-selected="false">Android</button>
+          <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; CV</button>
+          <button class="filter-btn" data-filter="web-ai" role="tab" aria-selected="false">Web &amp; AI</button>
+          <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; Modding</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <article class="project-card" data-category="python systems">
+          <div class="card-meta">
+            <span class="tag">Python · mDNS</span>
+            <span class="status-pill">Active</span>
+          </div>
+          <h3>ViShare Quick</h3>
+          <p>Quick Share–compatible cross-platform file-sharing app for Windows and Linux with mDNS local discovery, Android pairing experiments, and a web UI.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Python · JS · pytest · Inno Setup</span>
+            <a href="https://github.com/ahamviraj/ViShare_Quick" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="python">
+          <div class="card-meta">
+            <span class="tag">Python · Computer Vision</span>
+            <span class="status-pill">Open Source</span>
+          </div>
+          <h3>PalmRig</h3>
+          <p>Real-time hand tracker with a 360° holographic wireframe rig, 11+ gestures, X-Ray Portal mode, Android <code>scrcpy</code> camera feed, and desktop OS control.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Python · OpenCV · MediaPipe · pynput</span>
+            <a href="https://github.com/ahamviraj/PalmRig" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web-ai python">
+          <div class="card-meta">
+            <span class="tag">Hackathon · Voice AI</span>
+            <span class="status-pill">ZYRON</span>
+          </div>
+          <h3>DawaVani</h3>
+          <p>Voice-first medicine savings assistant concept for India, built for the Scaler x Wispr Flow Hackathon with multilingual flows to find lower-cost alternatives.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Python · Docker · Cloudflare Workers</span>
+            <span class="mono-muted">Hackathon Build</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="android">
+          <div class="card-meta">
+            <span class="tag">Android · Jetpack Compose</span>
+            <span class="status-pill">Multi-Module</span>
+          </div>
+          <h3>Whats Vi App</h3>
+          <p>Native, mobile-first Jetpack Compose interface layered over the official WhatsApp Web client inside a hidden WebView with Store-backed session state.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Kotlin · Compose · Gradle DSL</span>
+            <a href="https://github.com/ahamviraj/whats-vi-app" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="android systems">
+          <div class="card-meta">
+            <span class="tag">Android · System UI</span>
+            <span class="status-pill">GPL-3.0</span>
+          </div>
+          <h3>Vi's Quick Ball</h3>
+          <p>Ad-free assistive floating touch-ball for Back, Home, and Recent Apps with edge docking, overlay permissions, and Fastlane / F-Droid release metadata.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Kotlin · Android SDK · Overlays</span>
+            <a href="https://github.com/ahamviraj/visquickball" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web-ai">
+          <div class="card-meta">
+            <span class="tag">Hackathon · Full-Stack AI</span>
+            <span class="status-pill">UnsaidTalks</span>
+          </div>
+          <h3>Let's See</h3>
+          <p>AI-powered career development platform ("What will you do next?") built for the UnsaidTalks Hackathon with structured guidance and real-time persistence.</p>
+          <div class="card-footer">
+            <span class="mono-stack">TypeScript · Next.js · Supabase · GenAI</span>
+            <a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="python web-ai">
+          <div class="card-meta">
+            <span class="tag">Python · Discord AI Bot</span>
+            <span class="status-pill">ZYRON</span>
+          </div>
+          <h3>Ms. Arc</h3>
+          <p>AI community, onboarding, ticket, and events Discord bot built for ZYRON, backed by Gemini and persistent server state.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Python · discord.py · GenAI · MongoDB</span>
+            <a href="https://github.com/ahamviraj/ms-arc" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="android">
+          <div class="card-meta">
+            <span class="tag">Android · Offline Media</span>
+            <span class="status-pill">Open Source</span>
+          </div>
+          <h3>ViTube</h3>
+          <p>Local-first, offline-capable media platform for Android built cleanly with Kotlin and Jetpack Compose.</p>
+          <div class="card-footer">
+            <span class="mono-stack">Kotlin · Jetpack Compose</span>
+            <a href="https://github.com/ahamviraj/ViTube" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="systems android">
+          <div class="card-meta">
+            <span class="tag">Android Modding · Smali</span>
+            <span class="status-pill">1 ★</span>
+          </div>
+          <h3>OPPO A5s Customisation Suite</h3>
+          <p>Retro cosmic pixel-art transformation, 144px custom icon pack, Starfield dialer, and ColorOS 5.2 debloat suite for OPPO A5s (CPH1909).</p>
+          <div class="card-footer">
+            <span class="mono-stack">Smali · ADB · System Modding</span>
+            <a href="https://github.com/ahamviraj/oppo-a5s-customisation-suite" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hackathons -->
+    <section id="hackathons" class="section">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">02 / HACKATHONS</p>
+          <h2>Competitions &amp; Builds</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">Scaler x Wispr Flow Hackathon</div>
+          <p>Built <strong>DawaVani</strong>, a voice-first medicine savings assistant concept tailored for Indian users and regional-language accessibility.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">UnsaidTalks Hackathon</div>
+          <p>Built <strong>Let's See</strong>, an AI-powered career development platform with Next.js, TypeScript, Supabase, and Google GenAI.</p>
+          <a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer" class="mono-link">ahamviraj/lets-see &nearr;</a>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">InteractUp Nexus National Hackathon</div>
+          <p>Designed and built a Round 1 website reimagination using Next.js, TypeScript, and Tailwind CSS.</p>
+          <a href="https://github.com/ahamviraj/interactUp-reimagine" target="_blank" rel="noopener noreferrer" class="mono-link">ahamviraj/interactUp-reimagine &nearr;</a>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Code to Cart: AI x E-commerce Hackathon</div>
+          <p>Participated as a solo developer under the team name <strong>AKIHSNAV</strong>, exploring applied AI workflows in e-commerce.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Currently Exploring / Now -->
+    <section id="now" class="section">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">03 / CURRENTLY EXPLORING</p>
+          <h2>Now &amp; Focus Areas</h2>
+        </div>
+      </div>
+      <div class="now-grid">
+        <div class="now-card">
+          <h3>Local AI &amp; On-Device Computing</h3>
+          <p>Running lightweight models locally, experimenting with voice-first interfaces, and integrating Gemini / GenAI SDKs into practical tools.</p>
+        </div>
+        <div class="now-card">
+          <h3>Android Internals &amp; System UI</h3>
+          <p>Diving into Jetpack Compose multi-module apps, overlay services, ADB/Smali customization, and making Android feel lighter and faster.</p>
+        </div>
+        <div class="now-card">
+          <h3>Cross-Platform Networking</h3>
+          <p>Protocol experimentation with mDNS service discovery, peer-to-peer local transfers, and bridging Windows, Linux, and Android.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Education -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">04 / TOOLKIT &amp; BACKGROUND</p>
+          <h2>Skills &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="skills-columns">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Python, Kotlin, TypeScript, JavaScript, HTML, CSS</p>
+        </div>
+        <div class="skill-group">
+          <h3>Android &amp; Systems</h3>
+          <p>Jetpack Compose, Android SDK, Gradle (Kotlin DSL), WebView, System Overlays, ADB, Smali, Linux</p>
+        </div>
+        <div class="skill-group">
+          <h3>Web, AI &amp; CV</h3>
+          <p>Next.js, React, Tailwind CSS, Supabase, Cloudflare Workers, OpenCV, MediaPipe, Google GenAI, discord.py, MongoDB</p>
+        </div>
+        <div class="skill-group">
+          <h3>Workflow</h3>
+          <p>Git, GitHub, Docker, pytest, Android Studio, VS Code, Termux, Vibe-Coding</p>
+        </div>
+      </div>
+
+      <div class="edu-strip">
+        <div>
+          <span class="mono-label">EDUCATION</span>
+          <p><strong>National Institute of Open Schooling (NIOS)</strong> — Senior Secondary Class XI, Science (PCM) · 2026–2027</p>
+        </div>
+        <div>
+          <span class="mono-label">LANGUAGES</span>
+          <p><strong>Hindi</strong> (Native) · <strong>English</strong> (Fluent)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Veeraj Dayal · Lucknow, India</span>
+      <div class="footer-links">
+        <a href="./cv.html">Printable CV</a>
+        <a href="./CV.md" download>CV.md</a>
+        <a href="https://github.com/ahamviraj/ahamviraj.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

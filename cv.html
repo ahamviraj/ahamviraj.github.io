@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veeraj Dayal — Curriculum Vitae</title>
+  <meta name="description" content="Curriculum Vitae of Veeraj Dayal — Student Developer, Android & Web Developer, Python Developer, and Vibe-Coder from Lucknow, India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #575550;
+      --border: #e5e2dc;
+      --accent: #1b4332;
+      --accent-soft: #eef5f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toolbar-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .toolbar-link:hover { color: var(--ink); }
+
+    .btn-print {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover { background: var(--accent); }
+
+    .page {
+      max-width: 820px;
+      margin: 2rem auto 3.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.75rem 3rem;
+      box-shadow: 0 2px 16px rgba(20, 20, 19, 0.04);
+    }
+
+    header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .meta-row a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-row a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+    section { margin-bottom: 1.3rem; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    p { color: var(--ink); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.35rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .skill-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .skill-val { color: var(--muted); }
+
+    .item { margin-bottom: 0.85rem; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .item-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .item-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-link:hover { text-decoration: underline; }
+
+    ul {
+      padding-left: 1.15rem;
+      margin-top: 0.2rem;
+    }
+
+    li {
+      margin-bottom: 0.18rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    li strong { color: var(--ink); font-weight: 500; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .page { margin: 0; padding: 1.5rem 1.25rem; border: none; }
+      .skills-grid, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+      body {
+        background: #fff;
+        font-size: 12.5px;
+        line-height: 1.42;
+      }
+      .toolbar { display: none !important; }
+      .page {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+      h1 { font-size: 2rem; }
+      section { margin-bottom: 0.95rem; }
+      .item { margin-bottom: 0.6rem; break-inside: avoid; }
+      a { color: var(--ink) !important; border: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="toolbar-link" href="./index.html">&larr; Back to Portfolio</a>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a class="toolbar-link" href="./CV.md" download>Download CV.md</a>
+      <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Veeraj Dayal</h1>
+      <div class="subtitle">Student Developer · Android &amp; Web Developer · Python Developer · Vibe-Coder</div>
+      <div class="meta-row">
+        <span>Lucknow, Uttar Pradesh, India</span>
+        <span>·</span>
+        <a href="mailto:ahamviraj@gmail.com">ahamviraj@gmail.com</a>
+        <span>·</span>
+        <a href="https://ahamviraj.github.io/">ahamviraj.github.io</a>
+        <span>·</span>
+        <a href="https://github.com/ahamviraj">github.com/ahamviraj</a>
+        <span>·</span>
+        <a href="https://x.com/ahamveeraj">x.com/ahamveeraj</a>
+        <span>·</span>
+        <a href="https://instagram.com/static_viraj">@static_viraj</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Independent student developer and vibe-coder passionate about building practical software, exploring emerging technologies, and solving real-world problems through rapid, hands-on experimentation. Experienced across native Android (Kotlin &amp; Jetpack Compose), Python automation and computer vision, and modern full-stack web apps.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-label">Languages</div>
+        <div class="skill-val">Python, Kotlin, TypeScript, JavaScript, HTML, CSS</div>
+        <div class="skill-label">Android</div>
+        <div class="skill-val">Jetpack Compose, Android SDK, Gradle (Kotlin DSL), WebView &amp; System Overlays, ADB, Smali</div>
+        <div class="skill-label">Web &amp; Cloud</div>
+        <div class="skill-val">Next.js, React, Tailwind CSS, Supabase, Cloudflare Workers</div>
+        <div class="skill-label">AI, CV &amp; Bots</div>
+        <div class="skill-val">OpenCV, MediaPipe, Google GenAI SDK, discord.py, MongoDB</div>
+        <div class="skill-label">Tools &amp; Workflow</div>
+        <div class="skill-val">Git, GitHub, Docker, pytest, Linux, Android Studio, VS Code, Termux, Vibe-Coding</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title">ViShare Quick</span>
+            <span class="item-tech"> · Python, JavaScript, mDNS, Cross-Platform</span>
+          </div>
+          <a class="item-link" href="https://github.com/ahamviraj/ViShare_Quick">github.com/ahamviraj/ViShare_Quick</a>
+        </div>
+        <ul>
+          <li>Building a Quick Share–compatible file-sharing application for Windows and Linux.</li>
+          <li>Implemented local device discovery via mDNS and experimented with Android Quick Share pairing protocols.</li>
+          <li>Structured with a Python backend, web UI, automated <code>pytest</code> suite, and Windows installer packaging.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title">PalmRig</span>
+            <span class="item-tech"> · Python, OpenCV, MediaPipe, pynput</span>
+          </div>
+          <a class="item-link" href="https://github.com/ahamviraj/PalmRig">github.com/ahamviraj/PalmRig</a>
+        </div>
+        <ul>
+          <li>Developed a real-time hand-tracking and gesture-recognition rig with a 360° sci-fi holographic wireframe overlay.</li>
+          <li>Implemented 11+ hand gestures, X-Ray Portal mode, Android <code>scrcpy</code> camera input, and desktop OS control.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title">DawaVani</span>
+            <span class="item-tech"> · Python, Docker, Cloudflare Workers, Voice AI</span>
+          </div>
+          <span class="item-tech">Scaler x Wispr Flow</span>
+        </div>
+        <ul>
+          <li>Built a voice-first medicine savings assistant concept for Indian users at the Scaler x Wispr Flow Hackathon.</li>
+          <li>Designed accessible, multilingual voice flows to help users discover lower-cost medicine alternatives.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title">Whats Vi App</span>
+            <span class="item-tech"> · Kotlin, Jetpack Compose, Multi-Module Android</span>
+          </div>
+          <a class="item-link" href="https://github.com/ahamviraj/whats-vi-app">github.com/ahamviraj/whats-vi-app</a>
+        </div>
+        <ul>
+          <li>Layered a native, mobile-first Jetpack Compose UI over the official WhatsApp Web client in a hidden WebView.</li>
+          <li>Organized into modular Gradle subprojects (<code>app</code>, <code>core</code>, <code>design</code>, <code>engine</code>) reading session state via Store.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title">Vi's Quick Ball</span>
+            <span class="item-tech"> · Kotlin, Android SDK, System Overlays, GPL-3.0</span>
+          </div>
+          <a class="item-link" href="https://github.com/ahamviraj/visquickball">github.com/ahamviraj/visquickball</a>
+        </div>
+        <ul>
+          <li>Created an ad-free, open-source assistive floating touch-ball for Back, Home, and Recent Apps with edge docking.</li>
+          <li>Integrated Android overlay permissions and prepared Fastlane / F-Droid release metadata.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hackathons &amp; Participation</h2>
+      <ul>
+        <li><strong>Scaler x Wispr Flow Hackathon:</strong> Built <em>DawaVani</em>, a voice-first medicine savings assistant concept for India.</li>
+        <li><strong>UnsaidTalks Hackathon:</strong> Built <em>Let's See</em>, an AI-powered career development platform with Next.js, TypeScript, Supabase, and Google GenAI (<code>ahamviraj/lets-see</code>).</li>
+        <li><strong>InteractUp Nexus National Hackathon:</strong> Submitted a Round 1 website reimagination built with Next.js and TypeScript (<code>ahamviraj/interactUp-reimagine</code>).</li>
+        <li><strong>Code to Cart: AI x E-commerce Hackathon:</strong> Participated as a solo developer under the team name <strong>AKIHSNAV</strong>, exploring AI in e-commerce.</li>
+      </ul>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>Education</h2>
+        <div class="item-title" style="font-size:0.9rem;">National Institute of Open Schooling (NIOS)</div>
+        <div style="font-size:0.85rem; color:var(--muted);">Senior Secondary — Class XI, Science (PCM) · 2026 – 2027</div>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <div style="font-size:0.88rem; color:var(--muted);">
+          <strong style="color:var(--ink);">Hindi</strong> (Native) &nbsp;·&nbsp; <strong style="color:var(--ink);">English</strong> (Fluent)
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
