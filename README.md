@@ -79,5 +79,5 @@ python -m http.server 8080
 ---
 
 <div align="center">
-  <sub>Built in Lucknow, India &middot; <a href="mailto:ahamviraj@gmail.com">ahamviraj@gmail.com</a> &middot; <a href="https://x.com/ahamveeraj">@ahamveeraj</a> &middot; <a href="https://instagram.com/aham_veeraj">@aham_veeraj</a></sub>
+  <sub>Built in Lucknow, India &middot; Inspired by <a href="https://www.deckerj.com/">deckerj.com</a> &middot; <a href="mailto:ahamviraj@gmail.com">ahamviraj@gmail.com</a> &middot; <a href="https://x.com/ahamveeraj">@ahamveeraj</a> &middot; <a href="https://instagram.com/aham_veeraj">@aham_veeraj</a></sub>
 </div>
