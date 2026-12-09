@@ -35,6 +35,9 @@ if (speechBtn) {
     quipIdx = (quipIdx + 1) % quips.length;
     speechText.textContent = quips[quipIdx].text;
     speechSub.textContent = quips[quipIdx].sub;
+    speechBtn.classList.remove('is-clicked');
+    void speechBtn.offsetWidth;
+    speechBtn.classList.add('is-clicked');
   });
 }
 
@@ -78,29 +81,103 @@ const stageData = {
   },
 };
 
+const stageOrder = ['idea', 'vibecode', 'device', 'ship'];
 const stagePills = document.querySelectorAll('.stage-pill');
+const labSection = document.getElementById('lab');
+const labWindow = document.getElementById('lab-window');
+const labProgressFill = document.getElementById('lab-progress-fill');
+let activeStageKey = 'idea';
+let labClickLockUntil = 0;
+
+function setLabStage(key, progressPct = null) {
+  const data = stageData[key];
+  if (!data) return;
+
+  const idx = stageOrder.indexOf(key);
+  if (labProgressFill) {
+    const pct = progressPct !== null ? progressPct : ((idx + 1) / stageOrder.length) * 100;
+    labProgressFill.style.width = `${pct}%`;
+  }
+
+  if (key === activeStageKey) return;
+  activeStageKey = key;
+
+  stagePills.forEach((p) => {
+    const isCurrent = p.dataset.stage === key;
+    p.classList.toggle('active', isCurrent);
+    p.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+  });
+
+  if (labWindow) {
+    labWindow.dataset.stage = key;
+    labWindow.classList.remove('stage-pulse');
+    void labWindow.offsetWidth;
+    labWindow.classList.add('stage-pulse');
+  }
+
+  document.getElementById('lab-title').textContent = data.title;
+  document.getElementById('lab-badge').textContent = data.badge;
+  document.getElementById('lab-focus').textContent = data.focus;
+  document.getElementById('lab-stack').textContent = data.stack;
+  document.getElementById('lab-terminal').textContent = data.terminal;
+  document.querySelector('#lab-note-1 p').textContent = data.n1;
+  document.querySelector('#lab-note-2 p').textContent = data.n2;
+}
+
 stagePills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const key = pill.dataset.stage;
-    const data = stageData[key];
-    if (!data) return;
+    const idx = stageOrder.indexOf(key);
+    setLabStage(key);
 
-    stagePills.forEach((p) => {
-      p.classList.remove('active');
-      p.setAttribute('aria-selected', 'false');
-    });
-    pill.classList.add('active');
-    pill.setAttribute('aria-selected', 'true');
-
-    document.getElementById('lab-title').textContent = data.title;
-    document.getElementById('lab-badge').textContent = data.badge;
-    document.getElementById('lab-focus').textContent = data.focus;
-    document.getElementById('lab-stack').textContent = data.stack;
-    document.getElementById('lab-terminal').textContent = data.terminal;
-    document.querySelector('#lab-note-1 p').textContent = data.n1;
-    document.querySelector('#lab-note-2 p').textContent = data.n2;
+    if (
+      labSection &&
+      window.innerWidth > 900 &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const rect = labSection.getBoundingClientRect();
+      const sectionTop = window.scrollY + rect.top;
+      const scrollable = Math.max(labSection.offsetHeight - window.innerHeight, 0);
+      if (scrollable > 80 && idx >= 0) {
+        labClickLockUntil = Date.now() + 650;
+        const targetY = sectionTop + (idx / Math.max(stageOrder.length - 1, 1)) * scrollable;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    }
   });
 });
+
+(function initStickyLabScroll() {
+  if (!labSection) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let labTicking = false;
+
+  function updateLabOnScroll() {
+    labTicking = false;
+    if (reducedMotion.matches || window.innerWidth <= 900) return;
+    if (Date.now() < labClickLockUntil) return;
+
+    const rect = labSection.getBoundingClientRect();
+    const scrollable = labSection.offsetHeight - window.innerHeight;
+    if (scrollable <= 80) return;
+
+    const raw = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+    const stageIdx = Math.min(Math.floor(raw * stageOrder.length), stageOrder.length - 1);
+    const pct = 25 + raw * 75;
+    setLabStage(stageOrder[stageIdx], pct);
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!labTicking) {
+        labTicking = true;
+        window.requestAnimationFrame(updateLabOnScroll);
+      }
+    },
+    { passive: true }
+  );
+})();
 
 // 4. Craft Card Micro-Interactions
 const pingBtn = document.getElementById('ping-btn');
@@ -211,19 +288,93 @@ const knollItems = {
   ],
 };
 
+const knollQuips = {
+  Python: 'venv activated',
+  Kotlin: 'Gradle synced',
+  'Jetpack Compose': 'recomposition: 0ms',
+  TypeScript: 'tsc --noEmit ✓',
+  'Next.js': 'App Router ready',
+  OpenCV: '60fps frame loop',
+  MediaPipe: '11+ gestures tracked',
+  Supabase: 'RLS policies active',
+  Docker: 'container healthy',
+  'Smali / ADB': 'adb devices: 1',
+  Termux: 'pkg upgrade ready',
+  'Vibe-Coding': 'vibe mode: on',
+  'Local AI Models': 'running offline',
+  'Android Internals': 'APK inspected',
+  'mDNS Networking': 'peer discovered',
+  'Gesture OS Control': 'cursor locked',
+  'Offline-First Apps': 'zero cloud needed',
+  'Open Source': 'GPL-3.0 shipped',
+};
+
 const knollCanvas = document.getElementById('knoll-canvas');
 const autoLayoutBtn = document.getElementById('auto-layout-btn');
+const cleanupBtn = document.getElementById('cleanup-btn');
 let currentMode = 'tools';
+
+function updateCleanupVisibility() {
+  if (!cleanupBtn || !knollCanvas) return;
+  const hasToasts = knollCanvas.querySelectorAll('.knoll-toast:not(.sweeping)').length > 0;
+  cleanupBtn.classList.toggle('hidden', !hasToasts);
+}
+
+function sweepKnollToasts() {
+  if (!knollCanvas) return;
+  const toasts = knollCanvas.querySelectorAll('.knoll-toast');
+  toasts.forEach((toast, idx) => {
+    setTimeout(() => {
+      toast.classList.add('sweeping');
+      setTimeout(() => toast.remove(), 360);
+    }, idx * 45);
+  });
+  if (cleanupBtn) cleanupBtn.classList.add('hidden');
+}
+
+function spawnKnollToast(itemEl, label) {
+  if (!knollCanvas) return;
+  const msg = knollQuips[label] || `${label}: active`;
+  const toast = document.createElement('span');
+  toast.className = 'knoll-toast';
+  toast.textContent = msg;
+
+  const canvasRect = knollCanvas.getBoundingClientRect();
+  const itemRect = itemEl.getBoundingClientRect();
+  const left = Math.min(
+    Math.max(itemRect.left - canvasRect.left + (Math.random() * 28 - 14), 14),
+    Math.max(canvasRect.width - 170, 14)
+  );
+  const top = Math.min(
+    Math.max(itemRect.top - canvasRect.top - 16 + (Math.random() * 16 - 8), 10),
+    Math.max(canvasRect.height - 40, 10)
+  );
+  const tilt = (Math.random() * 10 - 5).toFixed(1);
+
+  toast.style.left = `${left}px`;
+  toast.style.top = `${top}px`;
+  toast.style.setProperty('--tr', `${tilt}deg`);
+  knollCanvas.appendChild(toast);
+
+  const existing = knollCanvas.querySelectorAll('.knoll-toast:not(.sweeping)');
+  if (existing.length > 8) {
+    existing[0].remove();
+  }
+  updateCleanupVisibility();
+}
 
 function renderKnoll(mode) {
   if (!knollCanvas) return;
   knollCanvas.innerHTML = '';
+  updateCleanupVisibility();
   const rotations = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 4, -3, 2];
   knollItems[mode].forEach((label, idx) => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'knoll-item';
     el.style.setProperty('--r', `${rotations[idx % rotations.length]}deg`);
     el.innerHTML = `<span class="knoll-index">${String(idx + 1).padStart(2, '0')}</span>${label}`;
+    el.addEventListener('click', () => spawnKnollToast(el, label));
     knollCanvas.appendChild(el);
   });
 }
@@ -245,7 +396,12 @@ if (autoLayoutBtn) {
   autoLayoutBtn.addEventListener('click', () => {
     const isAligned = knollCanvas.classList.toggle('aligned');
     autoLayoutBtn.classList.toggle('active', isAligned);
+    sweepKnollToasts();
   });
+}
+
+if (cleanupBtn) {
+  cleanupBtn.addEventListener('click', sweepKnollToasts);
 }
 
 renderKnoll(currentMode);
@@ -308,3 +464,293 @@ async function loadGitHubPulse() {
 }
 
 loadGitHubPulse();
+
+// 9. Phase 1: Scroll-Spy Active Nav Pill & Hero Portrait Parallax
+(function initPhase1Scroll() {
+  const navLinks = Array.from(document.querySelectorAll('.center-nav .nav-link[href^="#"]'));
+  const sectionIds = navLinks.map((link) => link.getAttribute('href').slice(1));
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', isMatch);
+    });
+  }
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        });
+
+        if (window.scrollY < 140) {
+          setActiveNav('');
+          return;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav('contact');
+          return;
+        }
+
+        const firstVisible = sectionIds.find((id) => visible.has(id));
+        if (firstVisible) {
+          setActiveNav(firstVisible);
+        }
+      },
+      { rootMargin: '-30% 0px -50% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // Centered sticky portrait sequence:
+  // 1) Glasses fly away (0.00 -> 0.25)
+  // 2) "This is me VANILLA." quote holds (0.22 -> 0.55)
+  // 3) Quote & note exit (0.55 -> 0.72)
+  // 4) Face vanishes in particle scatter as #about slides over (0.72 -> 1.00)
+  const heroTrack = document.getElementById('hero-portrait-track');
+  const portraitStage = document.querySelector('.portrait-stage');
+  const faceImg = document.querySelector('.portrait-face');
+  const particleCanvas = document.getElementById('portrait-particles');
+  const pCtx = particleCanvas ? particleCanvas.getContext('2d') : null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  let isVanillaMode = false;
+  let faceParticles = [];
+
+  function buildFaceParticles() {
+    if (!particleCanvas || faceParticles.length > 0) return;
+    const W = particleCanvas.width;
+    const H = particleCanvas.height;
+    const pts = [];
+
+    if (faceImg && faceImg.complete && faceImg.naturalWidth > 0) {
+      try {
+        const off = document.createElement('canvas');
+        off.width = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        octx.drawImage(faceImg, 0, 0, W, H);
+        const data = octx.getImageData(0, 0, W, H).data;
+        const step = 9;
+        for (let y = 0; y < H; y += step) {
+          for (let x = 0; x < W; x += step) {
+            const i = (y * W + x) * 4;
+            const a = data[i + 3];
+            if (a > 90) {
+              const lum = Math.round((data[i] + data[i + 1] + data[i + 2]) / 3);
+              const angle = Math.atan2(y - H * 0.45, x - W * 0.5) + (Math.random() - 0.5) * 0.8;
+              const speed = 45 + Math.random() * 140;
+              pts.push({
+                x,
+                y,
+                r: 1.4 + Math.random() * 2.2,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 40 - Math.random() * 80,
+                color: `rgb(${lum},${lum},${lum})`,
+              });
+            }
+          }
+        }
+      } catch {
+        // Fallback below if canvas is tainted under file://
+      }
+    }
+
+    if (pts.length === 0) {
+      for (let i = 0; i < 420; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const rad = Math.sqrt(Math.random());
+        const x = W * 0.5 + Math.cos(t) * rad * (W * 0.34);
+        const y = H * 0.46 + Math.sin(t) * rad * (H * 0.4);
+        const shade = 30 + Math.floor(Math.random() * 140);
+        const angle = Math.atan2(y - H * 0.45, x - W * 0.5);
+        const speed = 50 + Math.random() * 130;
+        pts.push({
+          x,
+          y,
+          r: 1.5 + Math.random() * 2.3,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 50,
+          color: `rgb(${shade},${shade},${shade})`,
+        });
+      }
+    }
+
+    faceParticles = pts;
+  }
+
+  function renderParticles(p) {
+    if (!pCtx || !particleCanvas) return;
+    pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+    if (p <= 0.01) return;
+
+    if (faceParticles.length === 0) buildFaceParticles();
+    const eased = p * p;
+    const alpha = Math.max(0, 1 - p * 1.05);
+    pCtx.save();
+    pCtx.globalAlpha = alpha;
+    for (let i = 0; i < faceParticles.length; i++) {
+      const pt = faceParticles[i];
+      const px = pt.x + pt.vx * eased;
+      const py = pt.y + pt.vy * eased;
+      pCtx.fillStyle = pt.color;
+      pCtx.beginPath();
+      pCtx.arc(px, py, pt.r * (1 - p * 0.4), 0, Math.PI * 2);
+      pCtx.fill();
+    }
+    pCtx.restore();
+  }
+
+  function syncEdgeNav() {
+    if (window.scrollY < 140) {
+      setActiveNav('');
+    } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      setActiveNav('contact');
+    }
+  }
+
+  function setVanillaQuote(active) {
+    if (active === isVanillaMode) return;
+    isVanillaMode = active;
+    if (!speechText || !speechSub) return;
+
+    if (active) {
+      speechText.textContent = 'This is me VANILLA.';
+      speechSub.textContent = 'no glasses';
+    } else {
+      speechText.textContent = quips[quipIdx].text;
+      speechSub.textContent = quips[quipIdx].sub;
+    }
+
+    if (speechBtn) {
+      speechBtn.classList.remove('is-clicked');
+      void speechBtn.offsetWidth;
+      speechBtn.classList.add('is-clicked');
+    }
+  }
+
+  function updateHeroParallax() {
+    ticking = false;
+    syncEdgeNav();
+    if (!portraitStage || !heroTrack) return;
+
+    if (reducedMotion.matches || window.innerWidth <= 900) {
+      portraitStage.style.setProperty('--glasses-p', '0');
+      portraitStage.style.setProperty('--quote-out', '0');
+      portraitStage.style.setProperty('--face-p', '0');
+      renderParticles(0);
+      setVanillaQuote(false);
+      return;
+    }
+
+    const rect = heroTrack.getBoundingClientRect();
+    const stickyTop = window.innerHeight * 0.5 - 238;
+    const pinnedSpan = Math.max(heroTrack.offsetHeight - 476, 1);
+    const pastCenter = Math.max(stickyTop - rect.top, 0);
+    const raw = window.scrollY < 10 ? 0 : Math.min(pastCenter / pinnedSpan, 1);
+
+    const glassesP = Math.min(Math.max(raw / 0.25, 0), 1);
+    const quoteOut = Math.min(Math.max((raw - 0.55) / 0.17, 0), 1);
+    const faceP = Math.min(Math.max((raw - 0.72) / 0.28, 0), 1);
+
+    portraitStage.style.setProperty('--glasses-p', glassesP.toFixed(4));
+    portraitStage.style.setProperty('--quote-out', quoteOut.toFixed(4));
+    portraitStage.style.setProperty('--face-p', faceP.toFixed(4));
+
+    setVanillaQuote(raw >= 0.2 && raw < 0.72);
+    renderParticles(faceP);
+  }
+
+  if (faceImg) {
+    if (faceImg.complete) buildFaceParticles();
+    else faceImg.addEventListener('load', buildFaceParticles, { once: true });
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateHeroParallax);
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('resize', updateHeroParallax, { passive: true });
+  updateHeroParallax();
+})();
+
+// 10. Phase 3: Scroll-Reveal Stagger for Craft & Project Cards
+(function initRevealStagger() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const cards = document.querySelectorAll('.craft-card, .project-card, .featured-dark-card');
+  cards.forEach((card, idx) => {
+    card.classList.add('reveal-pending');
+    card.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+})();
+
+// 11. Phase 4: Interactive Cobalt Footer Wordmark & Smooth Back-to-Top
+(function initFooterWordmark() {
+  const wordmark = document.getElementById('footer-wordmark');
+  if (wordmark) {
+    const text = wordmark.textContent.trim();
+    const tilts = ['-7deg', '6deg', '-5deg', '8deg', '-6deg', '5deg'];
+    wordmark.textContent = '';
+
+    Array.from(text).forEach((ch, idx) => {
+      if (ch === ' ') {
+        const space = document.createElement('span');
+        space.className = 'wm-space';
+        space.setAttribute('aria-hidden', 'true');
+        wordmark.appendChild(space);
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'wm-char';
+      span.textContent = ch;
+      span.style.setProperty('--tilt', tilts[idx % tilts.length]);
+      span.addEventListener('click', () => {
+        span.classList.add('is-bounced');
+        setTimeout(() => span.classList.remove('is-bounced'), 320);
+      });
+      wordmark.appendChild(span);
+    });
+  }
+
+  const backTopBtn = document.getElementById('back-top-btn');
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+})();

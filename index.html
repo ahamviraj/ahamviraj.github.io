@@ -42,13 +42,24 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="drift-layer" aria-hidden="true">
-        <span class="drift-token" style="top:14%;left:8%;--d:11s;">Kotlin</span>
-        <span class="drift-token" style="top:22%;right:10%;--d:14s;">mDNS</span>
-        <span class="drift-token" style="top:54%;left:5%;--d:13s;">OpenCV</span>
-        <span class="drift-token" style="top:62%;right:7%;--d:12s;">#1f3dff</span>
-        <span class="drift-token" style="top:78%;left:15%;--d:15s;">Compose</span>
-        <span class="drift-token" style="top:38%;right:14%;--d:10s;">git push</span>
-        <span class="drift-token" style="top:80%;right:18%;--d:13s;">Smali</span>
+        <span class="drift-token" style="top:11%;left:6%;--d:11s;">Kotlin</span>
+        <span class="drift-token" style="top:16%;right:8%;--d:14s;">mDNS</span>
+        <span class="drift-token" style="top:24%;left:14%;--d:13s;">Python</span>
+        <span class="drift-token" style="top:28%;right:16%;--d:10s;">Next.js</span>
+        <span class="drift-token" style="top:37%;left:4%;--d:15s;">TypeScript</span>
+        <span class="drift-token" style="top:39%;right:6%;--d:11s;">git push</span>
+        <span class="drift-token" style="top:49%;left:9%;--d:13s;">OpenCV</span>
+        <span class="drift-token" style="top:52%;right:11%;--d:12s;">MediaPipe</span>
+        <span class="drift-token" style="top:61%;left:5%;--d:14s;">Termux</span>
+        <span class="drift-token" style="top:63%;right:7%;--d:12s;">#1f3dff</span>
+        <span class="drift-token" style="top:72%;left:13%;--d:15s;">Compose</span>
+        <span class="drift-token" style="top:74%;right:14%;--d:11s;">Supabase</span>
+        <span class="drift-token" style="top:82%;left:7%;--d:12s;">pytest</span>
+        <span class="drift-token" style="top:84%;right:9%;--d:13s;">Smali</span>
+        <span class="drift-token" style="top:19%;left:24%;--d:16s;">ADB</span>
+        <span class="drift-token" style="top:44%;right:21%;--d:14s;">WebView</span>
+        <span class="drift-token" style="top:68%;left:22%;--d:13s;">11+ gestures</span>
+        <span class="drift-token" style="top:89%;right:22%;--d:15s;">GPL-3.0</span>
       </div>
 
       <div class="wrap hero-inner">
@@ -60,35 +71,46 @@
           Student Developer &amp; Open-Source Builder in Lucknow, India &middot; NIOS Class XI (PCM).
         </p>
 
-        <div class="portrait-stage">
-          <div class="handwritten-note">
-            <span>Veeraj Dayal, if we're being formal</span>
-            <svg width="44" height="28" viewBox="0 0 44 28" fill="none" aria-hidden="true">
-              <path d="M2 4C18 4 30 10 38 24M38 24L39 16M38 24L31 22" stroke="#1f3dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <div class="hero-portrait-track" id="hero-portrait-track">
+          <div class="portrait-stage">
+            <div class="handwritten-note">
+              <span>Veeraj Dayal, if we're being formal</span>
+              <svg width="44" height="28" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+                <path d="M2 4C18 4 30 10 38 24M38 24L39 16M38 24L31 22" stroke="#1f3dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="portrait-cutout">
+              <img
+                src="./assets/face.png"
+                alt="Veeraj Dayal portrait"
+                class="portrait-face"
+                width="420"
+                height="476"
+              />
+              <canvas
+                class="portrait-particles"
+                id="portrait-particles"
+                width="420"
+                height="476"
+                aria-hidden="true"
+              ></canvas>
+              <img
+                src="./assets/glasses.png"
+                alt=""
+                aria-hidden="true"
+                class="portrait-glasses"
+                width="276"
+                height="104"
+              />
+            </div>
+
+            <button type="button" class="speech-sticker" id="speech-btn" aria-live="polite">
+              <span class="wave-icon" aria-hidden="true">&#128075;</span>
+              <span id="speech-text">Hi, I'm Veeraj</span>
+              <span class="speech-hint" id="speech-sub">click me</span>
+            </button>
           </div>
-
-          <div class="portrait-frame">
-            <img
-              src="./assets/portrait.jpg"
-              alt="Veeraj Dayal portrait"
-              class="portrait-img"
-              width="210"
-              height="210"
-            />
-            <span class="portrait-tag">ahamviraj</span>
-          </div>
-
-          <button type="button" class="speech-sticker" id="speech-btn" aria-live="polite">
-            <span class="wave-icon" aria-hidden="true">&#128075;</span>
-            <span id="speech-text">Hi, I'm Veeraj</span>
-            <span class="speech-hint" id="speech-sub">click me</span>
-          </button>
-        </div>
-
-        <div class="hero-cta-row">
-          <a href="./cv.html" class="sticker-btn sticker-dark">View &amp; Print CV &rarr;</a>
-          <a href="#work" class="sticker-btn sticker-white">Explore 9 Projects</a>
         </div>
       </div>
     </section>
@@ -114,7 +136,7 @@
 
     <!-- Interactive "How I Ship" Simulator -->
     <section id="lab" class="lab-section">
-      <div class="wrap">
+      <div class="wrap lab-sticky">
         <div class="sec-head">
           <div>
             <span class="mono-kicker">01 / PROCESS</span>
@@ -123,7 +145,7 @@
               <span class="muted-clause">turn ideas into working code.</span>
             </h2>
           </div>
-          <p class="sec-lead">Click any stage to see how a rough experiment becomes a shipped repo.</p>
+          <p class="sec-lead">Scroll or click any stage to see how a rough experiment becomes a shipped repo.</p>
         </div>
 
         <div class="stage-bar" role="tablist" aria-label="Development process stages">
@@ -132,8 +154,11 @@
           <button type="button" class="stage-pill" data-stage="device" role="tab" aria-selected="false">03 &middot; Test on real hardware</button>
           <button type="button" class="stage-pill" data-stage="ship" role="tab" aria-selected="false">04 &middot; Open source it</button>
         </div>
+        <div class="lab-progress-track" aria-hidden="true">
+          <div class="lab-progress-fill" id="lab-progress-fill"></div>
+        </div>
 
-        <div class="mockup-window">
+        <div class="mockup-window" id="lab-window" data-stage="idea">
           <div class="mockup-bar">
             <div class="traffic-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -472,6 +497,9 @@
             <button type="button" class="auto-layout-btn" id="auto-layout-btn">
               <span class="layout-dot"></span> Auto layout
             </button>
+            <button type="button" class="cleanup-btn hidden" id="cleanup-btn">
+              Clean up &#10024;
+            </button>
           </div>
         </div>
 
@@ -495,7 +523,6 @@
 
   <!-- Full-Bleed Cobalt Blue Footer -->
   <footer id="contact" class="cobalt-footer">
-    <div class="footer-wordmark" aria-hidden="true">Veeraj Dayal</div>
     <div class="wrap footer-inner">
       <div class="footer-top">
         <h2 class="footer-h2">
@@ -521,9 +548,11 @@
         <a href="./cv.html" class="footer-sticker sticker-lime" style="--rot:-1.5deg;">Printable CV &nearr;</a>
       </div>
 
+      <div class="footer-wordmark" id="footer-wordmark" aria-label="Veeraj Dayal">Veeraj Dayal</div>
+
       <div class="footer-bottom">
         <span>&copy; 2026 Veeraj Dayal &middot; ahamviraj.github.io</span>
-        <a href="#top" class="back-top-pill">Back to top &uarr;</a>
+        <a href="#top" class="back-top-pill" id="back-top-btn">Back to top &uarr;</a>
       </div>
     </div>
   </footer>

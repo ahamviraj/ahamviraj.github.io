@@ -79,9 +79,27 @@
     }
 
     header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
       border-bottom: 1.5px solid var(--ink);
       padding-bottom: 1.15rem;
       margin-bottom: 1.35rem;
+    }
+
+    .header-info {
+      min-width: 0;
+    }
+
+    .cv-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+      background: #f2f2f0;
     }
 
     h1 {
@@ -202,6 +220,8 @@
 
     @media (max-width: 680px) {
       .page { margin: 0; padding: 1.5rem 1.25rem; border: none; }
+      header { flex-direction: column-reverse; align-items: flex-start; gap: 0.9rem; }
+      .cv-avatar { width: 76px; height: 76px; }
       .skills-grid, .two-col { grid-template-columns: 1fr; }
     }
 
@@ -224,6 +244,7 @@
         box-shadow: none;
       }
       h1 { font-size: 2rem; }
+      .cv-avatar { width: 74px; height: 74px; }
       section { margin-bottom: 0.95rem; }
       .item { margin-bottom: 0.6rem; break-inside: avoid; }
       a { color: var(--ink) !important; border: none !important; }
@@ -241,21 +262,30 @@
 
   <main class="page">
     <header>
-      <h1>Veeraj Dayal</h1>
-      <div class="subtitle">Student Developer · Android &amp; Web Developer · Python Developer · Vibe-Coder</div>
-      <div class="meta-row">
-        <span>Lucknow, Uttar Pradesh, India</span>
-        <span>·</span>
-        <a href="mailto:ahamviraj@gmail.com">ahamviraj@gmail.com</a>
-        <span>·</span>
-        <a href="https://ahamviraj.github.io/">ahamviraj.github.io</a>
-        <span>·</span>
-        <a href="https://github.com/ahamviraj">github.com/ahamviraj</a>
-        <span>·</span>
-        <a href="https://x.com/ahamveeraj">x.com/ahamveeraj</a>
-        <span>·</span>
-        <a href="https://instagram.com/static_viraj">@static_viraj</a>
+      <div class="header-info">
+        <h1>Veeraj Dayal</h1>
+        <div class="subtitle">Student Developer · Android &amp; Web Developer · Python Developer · Vibe-Coder</div>
+        <div class="meta-row">
+          <span>Lucknow, Uttar Pradesh, India</span>
+          <span>·</span>
+          <a href="mailto:ahamviraj@gmail.com">ahamviraj@gmail.com</a>
+          <span>·</span>
+          <a href="https://ahamviraj.github.io/">ahamviraj.github.io</a>
+          <span>·</span>
+          <a href="https://github.com/ahamviraj">github.com/ahamviraj</a>
+          <span>·</span>
+          <a href="https://x.com/ahamveeraj">x.com/ahamveeraj</a>
+          <span>·</span>
+          <a href="https://instagram.com/static_viraj">@static_viraj</a>
+        </div>
       </div>
+      <img
+        src="./assets/portrait.jpg"
+        alt="Veeraj Dayal"
+        class="cv-avatar"
+        width="92"
+        height="92"
+      />
     </header>
 
     <section>
