@@ -625,7 +625,7 @@ loadGitHubPulse();
     if (!speechText || !speechSub) return;
 
     if (active) {
-      speechText.textContent = 'This is me VANILLA.';
+      speechText.textContent = 'This is me Vanilla';
       speechSub.textContent = 'no glasses';
     } else {
       speechText.textContent = quips[quipIdx].text;

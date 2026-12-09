@@ -3,7 +3,7 @@
 **Student Developer | Android & Web Developer | Python Developer | Vibe-Coder**
 
 Lucknow, Uttar Pradesh, India  
-**Email:** [ahamviraj@gmail.com](mailto:ahamviraj@gmail.com) · **Portfolio:** [ahamviraj.github.io](https://ahamviraj.github.io/) · **GitHub:** [github.com/ahamviraj](https://github.com/ahamviraj) · **X:** [@ahamveeraj](https://x.com/ahamveeraj) · **Instagram:** [@static_viraj](https://instagram.com/static_viraj)
+**Email:** [ahamviraj@gmail.com](mailto:ahamviraj@gmail.com) · **Portfolio:** [ahamviraj.github.io](https://ahamviraj.github.io/) · **GitHub:** [github.com/ahamviraj](https://github.com/ahamviraj) · **X:** [@ahamveeraj](https://x.com/ahamveeraj) · **Instagram:** [@aham_veeraj](https://instagram.com/aham_veeraj)
 
 ---
 

@@ -91,6 +91,13 @@ body {
   font-size: 0.85rem;
 }
 
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: block;
+}
+
 .center-nav {
   padding: 4px;
 }
@@ -246,8 +253,8 @@ body {
   font-size: 1.35rem;
   line-height: 1.05;
   color: var(--brand);
-  transform: translate3d(calc(var(--quote-out, 0) * -28px), calc(var(--quote-out, 0) * -18px), 0) rotate(calc(-6deg - var(--quote-out, 0) * 5deg));
-  opacity: calc(1 - var(--quote-out, 0));
+  transform: translate3d(calc(var(--glasses-p, 0) * -28px), calc(var(--glasses-p, 0) * -42px), 0) rotate(calc(-6deg - var(--glasses-p, 0) * 6deg));
+  opacity: calc(1 - var(--glasses-p, 0) * 1.15);
   will-change: transform, opacity;
 }
 
