@@ -1379,6 +1379,16 @@ body {
   color: rgba(255, 255, 255, 0.82);
 }
 
+.footer-credit-link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-credit-link:hover {
+  color: var(--lime);
+}
+
 .back-top-pill {
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
