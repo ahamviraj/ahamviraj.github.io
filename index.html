@@ -4,326 +4,526 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veeraj Dayal — Student Developer &amp; Vibe-Coder</title>
-  <meta name="description" content="Portfolio of Veeraj Dayal (ahamviraj) — Student Developer, Android & Web Developer, Python Developer, and Vibe-Coder from Lucknow, India." />
+  <meta name="description" content="Veeraj Dayal (ahamviraj) — Student Developer building Android apps, Python computer vision tools, cross-platform networking, and AI web apps from Lucknow, India." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="./index.html" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>ahamviraj.github.io</span>
+  <!-- Floating 3-Cluster Pill Navigation -->
+  <header class="floating-nav" id="nav">
+    <div class="nav-wrap">
+      <a href="#top" class="pill-cluster brand-pill" aria-label="Veeraj Dayal Home">
+        <span class="brand-badge">VD</span>
+        <span class="brand-name">ahamviraj</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#hackathons">Hackathons</a>
-        <a href="#now">Now</a>
-        <a href="#skills">Skills</a>
-        <a href="./cv.html" class="nav-cta">CV / PDF &rarr;</a>
+
+      <nav class="pill-cluster center-nav" aria-label="Primary">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#lab" class="nav-link">Process</a>
+        <a href="#craft" class="nav-link">Craft</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#stack" class="nav-link">Stack</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="./cv.html" class="nav-link nav-cv">CV &nearr;</a>
       </nav>
+
+      <div class="pill-cluster email-pill">
+        <span class="email-text">ahamviraj@gmail.com</span>
+        <button type="button" class="copy-btn" id="copy-email-btn" data-email="ahamviraj@gmail.com">
+          Copy
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-top">
-        <img
-          src="https://github.com/ahamviraj.png?size=200"
-          alt="Veeraj Dayal GitHub avatar"
-          class="avatar"
-          width="84"
-          height="84"
-          onerror="this.style.display='none'"
-        />
-        <div>
-          <p class="eyebrow">Lucknow, Uttar Pradesh, India · Open Source &amp; Student Developer</p>
-          <h1 id="hero-name">Veeraj Dayal</h1>
-          <p class="role-line">Android &amp; Web Developer · Python Developer · Vibe-Coder</p>
-        </div>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="drift-layer" aria-hidden="true">
+        <span class="drift-token" style="top:14%;left:8%;--d:11s;">Kotlin</span>
+        <span class="drift-token" style="top:22%;right:10%;--d:14s;">mDNS</span>
+        <span class="drift-token" style="top:54%;left:5%;--d:13s;">OpenCV</span>
+        <span class="drift-token" style="top:62%;right:7%;--d:12s;">#1f3dff</span>
+        <span class="drift-token" style="top:78%;left:15%;--d:15s;">Compose</span>
+        <span class="drift-token" style="top:38%;right:14%;--d:10s;">git push</span>
+        <span class="drift-token" style="top:80%;right:18%;--d:13s;">Smali</span>
       </div>
 
-      <p class="hero-bio">
-        Independent student developer building practical software across native Android, Python computer vision, cross-platform networking, and AI-assisted web apps. I learn unfamiliar systems by shipping real tools—from mDNS file-sharing and gesture rigs to multi-module Jetpack Compose apps.
-      </p>
+      <div class="wrap hero-inner">
+        <h1 class="split-h1">
+          <span>I build Android apps,</span>
+          <span class="muted-clause">ship Python tools &amp; vibe-code.</span>
+        </h1>
+        <p class="hero-sub">
+          Student Developer &amp; Open-Source Builder in Lucknow, India &middot; NIOS Class XI (PCM).
+        </p>
 
-      <div class="hero-actions">
-        <a href="./cv.html" class="btn btn-primary">View &amp; Print CV</a>
-        <a href="mailto:ahamviraj@gmail.com" class="btn btn-ghost">ahamviraj@gmail.com</a>
-        <div class="social-pills">
-          <a href="https://github.com/ahamviraj" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://x.com/ahamveeraj" target="_blank" rel="noopener noreferrer">X / @ahamveeraj</a>
-          <a href="https://instagram.com/static_viraj" target="_blank" rel="noopener noreferrer">IG / @static_viraj</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive GitHub Stats & Activity Strip -->
-    <section class="github-strip" aria-label="GitHub activity">
-      <div class="strip-head">
-        <span class="mono-label">LIVE GITHUB PULSE · @ahamviraj</span>
-        <a href="https://github.com/ahamviraj?tab=repositories" target="_blank" rel="noopener noreferrer" class="mono-link">All repositories &nearr;</a>
-      </div>
-      <div class="strip-grid" id="github-stats">
-        <div class="stat-box">
-          <span class="stat-num" id="gh-repos">15+</span>
-          <span class="stat-label">Public Repos</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num" id="gh-followers">—</span>
-          <span class="stat-label">Followers</span>
-        </div>
-        <div class="stat-box stat-recent">
-          <span class="stat-label">Recently Updated</span>
-          <div class="recent-list" id="gh-recent">
-            <span class="mono-muted">Loading latest pushes…</span>
+        <div class="portrait-stage">
+          <div class="handwritten-note">
+            <span>Veeraj Dayal, if we're being formal</span>
+            <svg width="44" height="28" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+              <path d="M2 4C18 4 30 10 38 24M38 24L39 16M38 24L31 22" stroke="#1f3dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
+
+          <div class="portrait-frame">
+            <img
+              src="https://github.com/ahamviraj.png?size=320"
+              alt="Veeraj Dayal portrait"
+              class="portrait-img"
+              width="210"
+              height="210"
+            />
+            <span class="portrait-tag">ahamviraj</span>
+          </div>
+
+          <button type="button" class="speech-sticker" id="speech-btn" aria-live="polite">
+            <span class="wave-icon" aria-hidden="true">&#128075;</span>
+            <span id="speech-text">Hi, I'm Veeraj</span>
+            <span class="speech-hint" id="speech-sub">click me</span>
+          </button>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="./cv.html" class="sticker-btn sticker-dark">View &amp; Print CV &rarr;</a>
+          <a href="#work" class="sticker-btn sticker-white">Explore 9 Projects</a>
         </div>
       </div>
     </section>
 
-    <!-- Selected Projects -->
-    <section id="projects" class="section">
-      <div class="section-head">
-        <div>
-          <p class="mono-label">01 / SELECTED WORK</p>
-          <h2>Projects &amp; Experiments</h2>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-btn" data-filter="android" role="tab" aria-selected="false">Android</button>
-          <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; CV</button>
-          <button class="filter-btn" data-filter="web-ai" role="tab" aria-selected="false">Web &amp; AI</button>
-          <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; Modding</button>
-        </div>
-      </div>
-
-      <div class="projects-grid" id="projects-grid">
-        <article class="project-card" data-category="python systems">
-          <div class="card-meta">
-            <span class="tag">Python · mDNS</span>
-            <span class="status-pill">Active</span>
-          </div>
-          <h3>ViShare Quick</h3>
-          <p>Quick Share–compatible cross-platform file-sharing app for Windows and Linux with mDNS local discovery, Android pairing experiments, and a web UI.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Python · JS · pytest · Inno Setup</span>
-            <a href="https://github.com/ahamviraj/ViShare_Quick" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="python">
-          <div class="card-meta">
-            <span class="tag">Python · Computer Vision</span>
-            <span class="status-pill">Open Source</span>
-          </div>
-          <h3>PalmRig</h3>
-          <p>Real-time hand tracker with a 360° holographic wireframe rig, 11+ gestures, X-Ray Portal mode, Android <code>scrcpy</code> camera feed, and desktop OS control.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Python · OpenCV · MediaPipe · pynput</span>
-            <a href="https://github.com/ahamviraj/PalmRig" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web-ai python">
-          <div class="card-meta">
-            <span class="tag">Hackathon · Voice AI</span>
-            <span class="status-pill">ZYRON</span>
-          </div>
-          <h3>DawaVani</h3>
-          <p>Voice-first medicine savings assistant concept for India, built for the Scaler x Wispr Flow Hackathon with multilingual flows to find lower-cost alternatives.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Python · Docker · Cloudflare Workers</span>
-            <span class="mono-muted">Hackathon Build</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="android">
-          <div class="card-meta">
-            <span class="tag">Android · Jetpack Compose</span>
-            <span class="status-pill">Multi-Module</span>
-          </div>
-          <h3>Whats Vi App</h3>
-          <p>Native, mobile-first Jetpack Compose interface layered over the official WhatsApp Web client inside a hidden WebView with Store-backed session state.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Kotlin · Compose · Gradle DSL</span>
-            <a href="https://github.com/ahamviraj/whats-vi-app" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="android systems">
-          <div class="card-meta">
-            <span class="tag">Android · System UI</span>
-            <span class="status-pill">GPL-3.0</span>
-          </div>
-          <h3>Vi's Quick Ball</h3>
-          <p>Ad-free assistive floating touch-ball for Back, Home, and Recent Apps with edge docking, overlay permissions, and Fastlane / F-Droid release metadata.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Kotlin · Android SDK · Overlays</span>
-            <a href="https://github.com/ahamviraj/visquickball" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web-ai">
-          <div class="card-meta">
-            <span class="tag">Hackathon · Full-Stack AI</span>
-            <span class="status-pill">UnsaidTalks</span>
-          </div>
-          <h3>Let's See</h3>
-          <p>AI-powered career development platform ("What will you do next?") built for the UnsaidTalks Hackathon with structured guidance and real-time persistence.</p>
-          <div class="card-footer">
-            <span class="mono-stack">TypeScript · Next.js · Supabase · GenAI</span>
-            <a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="python web-ai">
-          <div class="card-meta">
-            <span class="tag">Python · Discord AI Bot</span>
-            <span class="status-pill">ZYRON</span>
-          </div>
-          <h3>Ms. Arc</h3>
-          <p>AI community, onboarding, ticket, and events Discord bot built for ZYRON, backed by Gemini and persistent server state.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Python · discord.py · GenAI · MongoDB</span>
-            <a href="https://github.com/ahamviraj/ms-arc" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="android">
-          <div class="card-meta">
-            <span class="tag">Android · Offline Media</span>
-            <span class="status-pill">Open Source</span>
-          </div>
-          <h3>ViTube</h3>
-          <p>Local-first, offline-capable media platform for Android built cleanly with Kotlin and Jetpack Compose.</p>
-          <div class="card-footer">
-            <span class="mono-stack">Kotlin · Jetpack Compose</span>
-            <a href="https://github.com/ahamviraj/ViTube" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="systems android">
-          <div class="card-meta">
-            <span class="tag">Android Modding · Smali</span>
-            <span class="status-pill">1 ★</span>
-          </div>
-          <h3>OPPO A5s Customisation Suite</h3>
-          <p>Retro cosmic pixel-art transformation, 144px custom icon pack, Starfield dialer, and ColorOS 5.2 debloat suite for OPPO A5s (CPH1909).</p>
-          <div class="card-footer">
-            <span class="mono-stack">Smali · ADB · System Modding</span>
-            <a href="https://github.com/ahamviraj/oppo-a5s-customisation-suite" target="_blank" rel="noopener noreferrer">Repo &nearr;</a>
-          </div>
-        </article>
+    <!-- Inline-Pill Editorial Statement -->
+    <section id="about" class="about-section">
+      <div class="wrap">
+        <p class="editorial-statement">
+          I learn unfamiliar tech by
+          <span class="inline-sticker st-blue">tinkering</span>,
+          <span class="inline-sticker st-pink">vibe-coding</span>, and
+          <span class="inline-sticker st-lime">shipping</span>
+          practical software across
+          <span class="inline-brand">Android SDK</span>,
+          <span class="inline-brand">Python</span>, and
+          <span class="inline-brand">Next.js</span>
+          &mdash; from
+          <span class="inline-outline">11+ hand gestures</span>
+          to local-first apps and hackathons.
+        </p>
       </div>
     </section>
 
-    <!-- Hackathons -->
-    <section id="hackathons" class="section">
-      <div class="section-head">
-        <div>
-          <p class="mono-label">02 / HACKATHONS</p>
-          <h2>Competitions &amp; Builds</h2>
+    <!-- Interactive "How I Ship" Simulator -->
+    <section id="lab" class="lab-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">01 / PROCESS</span>
+            <h2 class="split-h2">
+              <span>Many hats, one habit:</span>
+              <span class="muted-clause">turn ideas into working code.</span>
+            </h2>
+          </div>
+          <p class="sec-lead">Click any stage to see how a rough experiment becomes a shipped repo.</p>
         </div>
-      </div>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-title">Scaler x Wispr Flow Hackathon</div>
-          <p>Built <strong>DawaVani</strong>, a voice-first medicine savings assistant concept tailored for Indian users and regional-language accessibility.</p>
+        <div class="stage-bar" role="tablist" aria-label="Development process stages">
+          <button type="button" class="stage-pill active" data-stage="idea" role="tab" aria-selected="true">01 &middot; Spot the friction</button>
+          <button type="button" class="stage-pill" data-stage="vibecode" role="tab" aria-selected="false">02 &middot; Vibe-code fast</button>
+          <button type="button" class="stage-pill" data-stage="device" role="tab" aria-selected="false">03 &middot; Test on real hardware</button>
+          <button type="button" class="stage-pill" data-stage="ship" role="tab" aria-selected="false">04 &middot; Open source it</button>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-title">UnsaidTalks Hackathon</div>
-          <p>Built <strong>Let's See</strong>, an AI-powered career development platform with Next.js, TypeScript, Supabase, and Google GenAI.</p>
-          <a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer" class="mono-link">ahamviraj/lets-see &nearr;</a>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-title">InteractUp Nexus National Hackathon</div>
-          <p>Designed and built a Round 1 website reimagination using Next.js, TypeScript, and Tailwind CSS.</p>
-          <a href="https://github.com/ahamviraj/interactUp-reimagine" target="_blank" rel="noopener noreferrer" class="mono-link">ahamviraj/interactUp-reimagine &nearr;</a>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-title">Code to Cart: AI x E-commerce Hackathon</div>
-          <p>Participated as a solo developer under the team name <strong>AKIHSNAV</strong>, exploring applied AI workflows in e-commerce.</p>
+
+        <div class="mockup-window">
+          <div class="mockup-bar">
+            <div class="traffic-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-title" id="lab-title">ViShare Quick &middot; mDNS Peer Discovery</div>
+            <div class="mockup-status" id="lab-badge">01 &middot; friction</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-main">
+              <div class="mockup-kpi-row">
+                <div class="mini-stat">
+                  <span class="mini-label">Focus</span>
+                  <strong id="lab-focus">Cross-platform file sharing without cables</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Active Stack</span>
+                  <strong id="lab-stack">Python &middot; mDNS &middot; JS</strong>
+                </div>
+              </div>
+              <pre class="mockup-terminal" id="lab-terminal">$ vishare --discover
+&gt; Scanning local subnet via mDNS...
+&gt; Found peer: Pixel-Android (Quick Share proto)
+&gt; Ready to pair.</pre>
+            </div>
+            <aside class="sticky-notes" aria-label="Engineering notes">
+              <div class="sticky-note" id="lab-note-1">
+                <span class="note-who">Constraint</span>
+                <p>Works on Windows &amp; Linux without cloud uploads.</p>
+              </div>
+              <div class="sticky-note note-accent" id="lab-note-2">
+                <span class="note-who">Outcome</span>
+                <p>Automated pytest suite + Windows installer.</p>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Currently Exploring / Now -->
-    <section id="now" class="section">
-      <div class="section-head">
-        <div>
-          <p class="mono-label">03 / CURRENTLY EXPLORING</p>
-          <h2>Now &amp; Focus Areas</h2>
+    <!-- 2x2 Interactive Craft Grid -->
+    <section id="craft" class="craft-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">02 / HANDS-ON CRAFT</span>
+            <h2 class="split-h2">
+              <span>AI accelerates the build.</span>
+              <span class="muted-clause">The curiosity is mine.</span>
+            </h2>
+          </div>
+          <p class="sec-lead">Four areas I actively build in—with interactive controls right inside each card.</p>
         </div>
-      </div>
-      <div class="now-grid">
-        <div class="now-card">
-          <h3>Local AI &amp; On-Device Computing</h3>
-          <p>Running lightweight models locally, experimenting with voice-first interfaces, and integrating Gemini / GenAI SDKs into practical tools.</p>
-        </div>
-        <div class="now-card">
-          <h3>Android Internals &amp; System UI</h3>
-          <p>Diving into Jetpack Compose multi-module apps, overlay services, ADB/Smali customization, and making Android feel lighter and faster.</p>
-        </div>
-        <div class="now-card">
-          <h3>Cross-Platform Networking</h3>
-          <p>Protocol experimentation with mDNS service discovery, peer-to-peer local transfers, and bridging Windows, Linux, and Android.</p>
+
+        <div class="craft-grid">
+          <!-- Card 01 -->
+          <article class="craft-card">
+            <div class="craft-demo demo-network">
+              <div class="demo-row">
+                <span class="demo-pill">Windows PC</span>
+                <span class="demo-pulse" id="mdns-status">mDNS ready</span>
+                <span class="demo-pill">Linux / Android</span>
+              </div>
+              <button type="button" class="mini-action-btn" id="ping-btn">Ping Local Peer</button>
+            </div>
+            <div class="craft-foot">
+              <span class="step-circle">01</span>
+              <div>
+                <h3>Cross-Platform Networking</h3>
+                <p>Building <strong>ViShare Quick</strong> with mDNS local discovery and Quick Share pairing protocol experiments.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="craft-card">
+            <div class="craft-demo demo-cv">
+              <div class="gesture-display" id="gesture-readout">Pinch &rarr; X-Ray Portal</div>
+              <div class="gesture-pills">
+                <button type="button" class="g-pill active" data-gesture="Pinch &rarr; X-Ray Portal">Pinch</button>
+                <button type="button" class="g-pill" data-gesture="Open Palm &rarr; 360&deg; Rig Rotate">Palm</button>
+                <button type="button" class="g-pill" data-gesture="Peace &rarr; scrcpy Camera">Peace</button>
+                <button type="button" class="g-pill" data-gesture="Fist &rarr; OS Lock / Click">Fist</button>
+              </div>
+            </div>
+            <div class="craft-foot">
+              <span class="step-circle">02</span>
+              <div>
+                <h3>Computer Vision &amp; Gestures</h3>
+                <p><strong>PalmRig</strong> tracks 11+ hand gestures in real time using OpenCV, MediaPipe, and desktop OS control.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="craft-card">
+            <div class="craft-demo demo-android">
+              <div class="android-dock">
+                <span class="dock-ball" id="dock-ball" title="Click to dock edge">Quick Ball</span>
+                <div class="dock-actions">
+                  <button type="button" class="mini-action-btn" id="dock-toggle">Toggle Edge Dock</button>
+                  <span class="mono-tiny" id="dock-state">Docked: Right Edge</span>
+                </div>
+              </div>
+            </div>
+            <div class="craft-foot">
+              <span class="step-circle">03</span>
+              <div>
+                <h3>Android &amp; System Internals</h3>
+                <p>From Jetpack Compose apps (<strong>Whats Vi App</strong>, <strong>ViTube</strong>) to overlays (<strong>Vi's Quick Ball</strong>) and Smali modding.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="craft-card">
+            <div class="craft-demo demo-ship">
+              <button type="button" class="hold-ship-btn" id="hold-ship-btn">
+                <span class="hold-fill" id="hold-fill"></span>
+                <span class="hold-label" id="hold-label">Hold to ship</span>
+              </button>
+              <span class="mono-tiny" id="ship-counter">0 builds shipped this session</span>
+            </div>
+            <div class="craft-foot">
+              <span class="step-circle">04</span>
+              <div>
+                <h3>Vibe-Coding &amp; Rapid Iteration</h3>
+                <p>Pairing AI-assisted velocity with real debugging, git hygiene, and hackathon deadlines.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Skills & Education -->
-    <section id="skills" class="section">
-      <div class="section-head">
-        <div>
-          <p class="mono-label">04 / TOOLKIT &amp; BACKGROUND</p>
-          <h2>Skills &amp; Education</h2>
+    <!-- Selected Work + Dark Overlapping Feature -->
+    <section id="work" class="work-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">03 / SELECTED WORK</span>
+            <h2 class="split-h2">
+              <span>Built &amp; open-sourced</span>
+              <span class="muted-clause">on GitHub.</span>
+            </h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (9)</button>
+            <button type="button" class="filter-btn" data-filter="android" role="tab" aria-selected="false">Android</button>
+            <button type="button" class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; CV</button>
+            <button type="button" class="filter-btn" data-filter="web-ai" role="tab" aria-selected="false">Web &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems</button>
+          </div>
+        </div>
+
+        <!-- Live GitHub Strip -->
+        <div class="github-pulse">
+          <div class="pulse-metric">
+            <strong id="gh-repos">15+</strong>
+            <span>Public Repos</span>
+          </div>
+          <div class="pulse-metric">
+            <strong id="gh-followers">&mdash;</strong>
+            <span>Followers</span>
+          </div>
+          <div class="pulse-recent">
+            <span class="mono-tiny">RECENTLY PUSHED</span>
+            <div class="recent-chips" id="gh-recent">
+              <span class="mono-tiny">Loading live GitHub activity&hellip;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dot-Grid Project Vault + Dark Overlapping Feature -->
+        <div class="work-stage">
+          <div class="dot-grid-vault">
+            <div class="projects-grid" id="projects-grid">
+              <article class="project-card" data-category="python systems">
+                <div class="card-top">
+                  <span class="tag-pill">Python &middot; mDNS</span>
+                  <span class="status-dot">Active</span>
+                </div>
+                <h3>ViShare Quick</h3>
+                <p>Quick Share&ndash;compatible file-sharing app for Windows and Linux with mDNS local discovery and Android pairing experiments.</p>
+                <div class="card-foot">
+                  <span>Python &middot; JS &middot; pytest</span>
+                  <a href="https://github.com/ahamviraj/ViShare_Quick" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="web-ai python">
+                <div class="card-top">
+                  <span class="tag-pill">Voice AI &middot; Hackathon</span>
+                  <span class="status-dot">ZYRON</span>
+                </div>
+                <h3>DawaVani</h3>
+                <p>Voice-first medicine savings assistant concept for Indian users built during the Scaler x Wispr Flow Hackathon.</p>
+                <div class="card-foot">
+                  <span>Python &middot; Docker &middot; Workers</span>
+                  <span class="muted-tag">Hackathon Build</span>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="android">
+                <div class="card-top">
+                  <span class="tag-pill">Kotlin &middot; Compose</span>
+                  <span class="status-dot">Multi-Module</span>
+                </div>
+                <h3>Whats Vi App</h3>
+                <p>Native Jetpack Compose experience layered over the official WhatsApp Web client inside a hidden WebView.</p>
+                <div class="card-foot">
+                  <span>Kotlin &middot; Gradle DSL</span>
+                  <a href="https://github.com/ahamviraj/whats-vi-app" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="android systems">
+                <div class="card-top">
+                  <span class="tag-pill">Android SDK &middot; Overlays</span>
+                  <span class="status-dot">GPL-3.0</span>
+                </div>
+                <h3>Vi's Quick Ball</h3>
+                <p>Ad-free assistive floating touch-ball for Back, Home, and Recent Apps with edge docking and F-Droid metadata.</p>
+                <div class="card-foot">
+                  <span>Kotlin &middot; Fastlane</span>
+                  <a href="https://github.com/ahamviraj/visquickball" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="web-ai">
+                <div class="card-top">
+                  <span class="tag-pill">Next.js &middot; Supabase</span>
+                  <span class="status-dot">1 &#9733;</span>
+                </div>
+                <h3>Let's See</h3>
+                <p>AI-powered career development platform built for the UnsaidTalks Hackathon with TypeScript and Google GenAI.</p>
+                <div class="card-foot">
+                  <span>TypeScript &middot; React</span>
+                  <a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="python web-ai">
+                <div class="card-top">
+                  <span class="tag-pill">discord.py &middot; Gemini</span>
+                  <span class="status-dot">ZYRON</span>
+                </div>
+                <h3>Ms. Arc</h3>
+                <p>AI community, onboarding, tickets, and events Discord bot built for ZYRON with MongoDB persistence.</p>
+                <div class="card-foot">
+                  <span>Python &middot; Docker</span>
+                  <a href="https://github.com/ahamviraj/ms-arc" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="android">
+                <div class="card-top">
+                  <span class="tag-pill">Kotlin &middot; Offline</span>
+                  <span class="status-dot">Open Source</span>
+                </div>
+                <h3>ViTube</h3>
+                <p>Local-first offline media platform for Android built cleanly with Kotlin and Jetpack Compose.</p>
+                <div class="card-foot">
+                  <span>Kotlin &middot; Compose</span>
+                  <a href="https://github.com/ahamviraj/ViTube" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="systems android">
+                <div class="card-top">
+                  <span class="tag-pill">Smali &middot; Modding</span>
+                  <span class="status-dot">1 &#9733;</span>
+                </div>
+                <h3>OPPO A5s Customisation Suite</h3>
+                <p>Retro cosmic pixel-art transformation, 144px custom icon pack, Starfield dialer, and ColorOS 5.2 debloat suite.</p>
+                <div class="card-foot">
+                  <span>Smali &middot; ADB</span>
+                  <a href="https://github.com/ahamviraj/oppo-a5s-customisation-suite" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Dark Overlapping Feature Card (floofbot style) -->
+          <aside class="featured-dark-card" data-category="python">
+            <div class="feature-badge">Featured Build &middot; Computer Vision</div>
+            <h3>PalmRig</h3>
+            <p>Real-time Python hand tracker with a 360&deg; sci-fi holographic wireframe rig, 11+ gestures, X-Ray Portal, Android <code>scrcpy</code> camera input, and OS control.</p>
+            <div class="feature-links">
+              <a href="https://github.com/ahamviraj/PalmRig" target="_blank" rel="noopener noreferrer" class="sticker-btn sticker-white">Open Repo &nearr;</a>
+              <span class="mono-tiny">Python &middot; OpenCV &middot; MediaPipe</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Hackathons Strip -->
+        <div class="hackathons-box">
+          <span class="mono-kicker">HACKATHONS &amp; COMPETITIONS</span>
+          <div class="hack-grid">
+            <div class="hack-item">
+              <strong>Scaler x Wispr Flow</strong>
+              <p>Built <em>DawaVani</em>, a voice-first medicine savings assistant concept for India.</p>
+            </div>
+            <div class="hack-item">
+              <strong>UnsaidTalks Hackathon</strong>
+              <p>Built <em>Let's See</em>, an AI career platform (<a href="https://github.com/ahamviraj/lets-see" target="_blank" rel="noopener noreferrer">lets-see &nearr;</a>).</p>
+            </div>
+            <div class="hack-item">
+              <strong>InteractUp Nexus National</strong>
+              <p>Round 1 website reimagination (<a href="https://github.com/ahamviraj/interactUp-reimagine" target="_blank" rel="noopener noreferrer">interactUp-reimagine &nearr;</a>).</p>
+            </div>
+            <div class="hack-item">
+              <strong>Code to Cart: AI x E-commerce</strong>
+              <p>Solo developer under team name <strong>AKIHSNAV</strong>.</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="skills-columns">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <p>Python, Kotlin, TypeScript, JavaScript, HTML, CSS</p>
+    <!-- Knolling / Auto-Layout Playground -->
+    <section id="stack" class="play-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">04 / TOOLKIT &amp; BACKGROUND</span>
+            <h2 class="split-h2">
+              <span>Everything in its place.</span>
+              <span class="muted-clause">Mostly.</span>
+            </h2>
+          </div>
+          <div class="play-controls">
+            <div class="seg-switch" role="tablist" aria-label="Playground mode">
+              <button type="button" class="seg-btn active" data-mode="tools" role="tab" aria-selected="true">Stack</button>
+              <button type="button" class="seg-btn" data-mode="focus" role="tab" aria-selected="false">Exploring</button>
+            </div>
+            <button type="button" class="auto-layout-btn" id="auto-layout-btn">
+              <span class="layout-dot"></span> Auto layout
+            </button>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Android &amp; Systems</h3>
-          <p>Jetpack Compose, Android SDK, Gradle (Kotlin DSL), WebView, System Overlays, ADB, Smali, Linux</p>
-        </div>
-        <div class="skill-group">
-          <h3>Web, AI &amp; CV</h3>
-          <p>Next.js, React, Tailwind CSS, Supabase, Cloudflare Workers, OpenCV, MediaPipe, Google GenAI, discord.py, MongoDB</p>
-        </div>
-        <div class="skill-group">
-          <h3>Workflow</h3>
-          <p>Git, GitHub, Docker, pytest, Android Studio, VS Code, Termux, Vibe-Coding</p>
-        </div>
-      </div>
 
-      <div class="edu-strip">
-        <div>
-          <span class="mono-label">EDUCATION</span>
-          <p><strong>National Institute of Open Schooling (NIOS)</strong> — Senior Secondary Class XI, Science (PCM) · 2026–2027</p>
+        <div class="knoll-canvas" id="knoll-canvas">
+          <!-- Populated & toggled by app.js -->
         </div>
-        <div>
-          <span class="mono-label">LANGUAGES</span>
-          <p><strong>Hindi</strong> (Native) · <strong>English</strong> (Fluent)</p>
+
+        <div class="edu-banner">
+          <div>
+            <span class="mono-kicker">EDUCATION</span>
+            <p><strong>National Institute of Open Schooling (NIOS)</strong> &mdash; Senior Secondary Class XI, Science (PCM) &middot; 2026&ndash;2027</p>
+          </div>
+          <div>
+            <span class="mono-kicker">LANGUAGES</span>
+            <p><strong>Hindi</strong> (Native) &middot; <strong>English</strong> (Fluent)</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Veeraj Dayal · Lucknow, India</span>
-      <div class="footer-links">
-        <a href="./cv.html">Printable CV</a>
-        <a href="./CV.md" download>CV.md</a>
-        <a href="https://github.com/ahamviraj/ahamviraj.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+  <!-- Full-Bleed Cobalt Blue Footer -->
+  <footer id="contact" class="cobalt-footer">
+    <div class="footer-wordmark" aria-hidden="true">Veeraj Dayal</div>
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <h2 class="footer-h2">
+          Based in Lucknow.<br />
+          <span>Open to internships, hackathons &amp; open-source collabs.</span>
+        </h2>
+
+        <div class="tz-card">
+          <div class="tz-head">
+            <span class="tz-badge">home base</span>
+            <span>Lucknow, IN &#127470;&#127475;</span>
+          </div>
+          <div class="tz-time" id="ist-time">--:-- IST</div>
+          <div class="tz-status">&#128187; building &amp; shipping</div>
+        </div>
+      </div>
+
+      <div class="footer-stickers">
+        <a href="mailto:ahamviraj@gmail.com" class="footer-sticker" style="--rot:-2deg;">ahamviraj@gmail.com &nearr;</a>
+        <a href="https://github.com/ahamviraj" target="_blank" rel="noopener noreferrer" class="footer-sticker" style="--rot:1.5deg;">GitHub &nearr;</a>
+        <a href="https://x.com/ahamveeraj" target="_blank" rel="noopener noreferrer" class="footer-sticker" style="--rot:-1deg;">X / @ahamveeraj &nearr;</a>
+        <a href="https://instagram.com/static_viraj" target="_blank" rel="noopener noreferrer" class="footer-sticker" style="--rot:2deg;">IG / @static_viraj &nearr;</a>
+        <a href="./cv.html" class="footer-sticker sticker-lime" style="--rot:-1.5deg;">Printable CV &nearr;</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Veeraj Dayal &middot; ahamviraj.github.io</span>
+        <a href="#top" class="back-top-pill">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
