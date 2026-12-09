@@ -659,15 +659,20 @@ loadGitHubPulse();
     const pastCenter = Math.max(stickyTop - rect.top, 0);
     const raw = window.scrollY < 10 ? 0 : Math.min(pastCenter / pinnedSpan, 1);
 
-    const glassesP = Math.min(Math.max(raw / 0.25, 0), 1);
-    const quoteOut = Math.min(Math.max((raw - 0.55) / 0.17, 0), 1);
-    const faceP = Math.min(Math.max((raw - 0.72) / 0.28, 0), 1);
+    // 0.00 -> 0.08: hold centered with glasses on
+    // 0.08 -> 0.34: glasses fly away
+    // 0.30 -> 0.65: "This is me VANILLA." quote holds
+    // 0.65 -> 0.78: quote & note fade out
+    // 0.78 -> 1.00: face dissolves in particles as #about rises over it
+    const glassesP = Math.min(Math.max((raw - 0.08) / 0.26, 0), 1);
+    const quoteOut = Math.min(Math.max((raw - 0.65) / 0.13, 0), 1);
+    const faceP = Math.min(Math.max((raw - 0.78) / 0.22, 0), 1);
 
     portraitStage.style.setProperty('--glasses-p', glassesP.toFixed(4));
     portraitStage.style.setProperty('--quote-out', quoteOut.toFixed(4));
     portraitStage.style.setProperty('--face-p', faceP.toFixed(4));
 
-    setVanillaQuote(raw >= 0.2 && raw < 0.72);
+    setVanillaQuote(raw >= 0.3 && raw < 0.78);
     renderParticles(faceP);
   }
 

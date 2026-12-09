@@ -215,9 +215,17 @@ body {
   padding-bottom: 56px;
 }
 
+.portrait-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 38px;
+}
+
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .hero-portrait-track {
-    height: 215vh;
+    height: 240vh;
     padding-bottom: 0;
   }
 
@@ -226,14 +234,6 @@ body {
     top: calc(50vh - 238px);
     margin: 12px 0 0;
   }
-}
-
-.portrait-stage {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 12px 0 38px;
 }
 
 .handwritten-note {
