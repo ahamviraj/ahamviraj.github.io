@@ -132,7 +132,6 @@ stagePills.forEach((pill) => {
 
     if (
       labSection &&
-      window.innerWidth > 900 &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       const rect = labSection.getBoundingClientRect();
@@ -154,7 +153,7 @@ stagePills.forEach((pill) => {
 
   function updateLabOnScroll() {
     labTicking = false;
-    if (reducedMotion.matches || window.innerWidth <= 900) return;
+    if (reducedMotion.matches) return;
     if (Date.now() < labClickLockUntil) return;
 
     const rect = labSection.getBoundingClientRect();
@@ -167,16 +166,15 @@ stagePills.forEach((pill) => {
     setLabStage(stageOrder[stageIdx], pct);
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!labTicking) {
-        labTicking = true;
-        window.requestAnimationFrame(updateLabOnScroll);
-      }
-    },
-    { passive: true }
-  );
+  function requestLabTick() {
+    if (!labTicking) {
+      labTicking = true;
+      window.requestAnimationFrame(updateLabOnScroll);
+    }
+  }
+
+  window.addEventListener('scroll', requestLabTick, { passive: true });
+  window.addEventListener('touchmove', requestLabTick, { passive: true });
 })();
 
 // 4. Craft Card Micro-Interactions
@@ -644,7 +642,7 @@ loadGitHubPulse();
     syncEdgeNav();
     if (!portraitStage || !heroTrack) return;
 
-    if (reducedMotion.matches || window.innerWidth <= 900) {
+    if (reducedMotion.matches) {
       portraitStage.style.setProperty('--glasses-p', '0');
       portraitStage.style.setProperty('--quote-out', '0');
       portraitStage.style.setProperty('--face-p', '0');
@@ -654,8 +652,9 @@ loadGitHubPulse();
     }
 
     const rect = heroTrack.getBoundingClientRect();
-    const stickyTop = window.innerHeight * 0.5 - 238;
-    const pinnedSpan = Math.max(heroTrack.offsetHeight - 476, 1);
+    const stageH = portraitStage.offsetHeight || 476;
+    const stickyTop = window.innerHeight * 0.5 - stageH * 0.5;
+    const pinnedSpan = Math.max(heroTrack.offsetHeight - stageH, 1);
     const pastCenter = Math.max(stickyTop - rect.top, 0);
     const raw = window.scrollY < 10 ? 0 : Math.min(pastCenter / pinnedSpan, 1);
 
@@ -681,16 +680,15 @@ loadGitHubPulse();
     else faceImg.addEventListener('load', buildFaceParticles, { once: true });
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateHeroParallax);
-      }
-    },
-    { passive: true }
-  );
+  function requestHeroTick() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateHeroParallax);
+    }
+  }
+
+  window.addEventListener('scroll', requestHeroTick, { passive: true });
+  window.addEventListener('touchmove', requestHeroTick, { passive: true });
 
   window.addEventListener('resize', updateHeroParallax, { passive: true });
   updateHeroParallax();
