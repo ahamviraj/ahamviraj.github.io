@@ -19,7 +19,10 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 
 body {
   background: var(--bg);
@@ -28,7 +31,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .wrap {
@@ -232,7 +235,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-portrait-track {
-    height: 240vh;
+    height: clamp(980px, 195vh, 1750px);
     padding-bottom: 0;
   }
 
@@ -470,7 +473,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .lab-section {
-    min-height: 220vh;
+    min-height: clamp(980px, 190vh, 1650px);
     padding: 84px 0 110px;
   }
 
@@ -580,6 +583,16 @@ body {
   grid-template-columns: 1.45fr 1fr;
   gap: 20px;
   padding: 24px;
+}
+
+.mockup-main,
+.craft-card,
+.project-card,
+.featured-dark-card,
+.tz-card,
+.edu-banner > div,
+.mini-stat {
+  min-width: 0;
 }
 
 .mockup-kpi-row {
@@ -1404,11 +1417,59 @@ body {
 @media (max-width: 900px) {
   .center-nav { display: none; }
   .portrait-stage { flex-direction: column; }
-  .portrait-cutout { width: min(290px, 76vw); height: auto; aspect-ratio: 520 / 590; }
+  .portrait-cutout { width: min(260px, 70vw); height: auto; aspect-ratio: 520 / 590; }
   .handwritten-note, .speech-sticker { position: static; margin: 6px 0; text-align: center; }
   .handwritten-note svg { display: none; }
   .mockup-body, .craft-grid, .edu-banner { grid-template-columns: 1fr; }
   .featured-dark-card { margin-top: 16px; max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .floating-nav { top: 10px; padding: 0 12px; }
+  .brand-pill { padding: 4px 10px 4px 5px; gap: 6px; font-size: 0.76rem; }
+  .email-pill { padding: 4px 4px 4px 10px; gap: 6px; }
+  .email-text {
+    font-size: 0.7rem;
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .copy-btn { height: 30px; padding: 0 11px; font-size: 0.74rem; }
+
+  .hero { padding: 46px 0 0; }
+  .split-h1 { font-size: clamp(1.95rem, 8.6vw, 2.75rem); }
+  .hero-sub { font-size: 0.9rem; margin-bottom: 14px; }
+  .portrait-cutout { width: min(225px, 62vw); }
+
+  .about-section, .craft-section, .work-section, .play-section { padding: 56px 0; }
+  .sec-head { margin-bottom: 24px; gap: 14px; }
+  .split-h2 { font-size: clamp(1.7rem, 7.2vw, 2.3rem); }
+
+  .lab-section { padding: 48px 0 64px; }
+  .lab-sticky { top: 64px; }
+  .lab-section .sec-head { margin-bottom: 14px; gap: 8px; }
+  .stage-bar { gap: 6px; margin-bottom: 10px; }
+  .stage-pill { padding: 6px 10px; font-size: 0.68rem; }
+  .lab-progress-track { margin-bottom: 12px; }
+  .mockup-bar { padding: 10px 12px; gap: 8px; }
+  .mockup-title { font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mockup-body { padding: 14px; gap: 12px; }
+  .mockup-kpi-row { grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+  .mockup-terminal { font-size: 0.7rem; padding: 11px; }
+  .sticky-notes { gap: 8px; }
+  .sticky-note { padding: 10px 12px; font-size: 0.84rem; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .featured-dark-card { padding: 20px; }
+  .knoll-canvas { padding: 16px; gap: 10px 12px; }
+  .knoll-canvas.aligned { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .knoll-item { padding: 9px 11px; font-size: 0.75rem; }
+
+  .cobalt-footer { padding: 48px 0 28px; border-radius: 28px 28px 0 0; }
+  .tz-card { width: 100%; }
+  .footer-wordmark { font-size: clamp(2.35rem, 11vw, 4rem); margin: 28px 0 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
