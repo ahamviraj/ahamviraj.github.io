@@ -190,7 +190,7 @@
   /* ---------- 5. magnetic buttons ---------- */
   (function initMagnetic() {
     if (reduce.matches || !finePointer.matches) return;
-    const els = Array.from(document.querySelectorAll('.sticker-btn, .footer-sticker, .back-top-pill, .vault-unlock, .g-btn')).concat(
+    const els = Array.from(document.querySelectorAll('.sticker-btn, .footer-sticker, .back-top-pill, .vault-unlock, .g-btn, .floating-nav .brand-pill, .floating-nav .nav-link, .floating-nav .email-pill, .floating-nav .copy-btn')).concat(
       Array.from(document.querySelectorAll('.fun-dock button')));
     els.forEach((el) => el.classList.add('mag'));
     document.addEventListener('pointermove', (e) => {
@@ -199,7 +199,8 @@
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const dx = e.clientX - cx, dy = e.clientY - cy;
         const near = Math.hypot(dx, dy) < Math.max(r.width, 90) * 0.85;
-        el.style.translate = near ? `${(dx * 0.25).toFixed(1)}px ${(dy * 0.35).toFixed(1)}px` : '';
+        const k = el.classList.contains('nav-link') ? 0.5 : 1; // nav links pull gently so the sliding active pill stays aligned
+        el.style.translate = near ? `${(dx * 0.25 * k).toFixed(1)}px ${(dy * 0.35 * k).toFixed(1)}px` : '';
       });
     }, { passive: true });
   })();

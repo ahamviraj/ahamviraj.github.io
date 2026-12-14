@@ -83,7 +83,15 @@ body.drawing #doodle-canvas { pointer-events: auto; touch-action: none; }
 .project-card:hover .card-pop, .featured-dark-card:hover .card-pop { scale: 1; rotate: 12deg; }
 .card-foot a[data-game]::after { content: " \1F3B2"; display: inline-block; transition: rotate .5s var(--spring); }
 .card-foot a[data-game]:hover::after { rotate: 360deg; }
-.mag { transition: translate .25s var(--ease); }
+.mag { transition: translate .25s var(--ease), transform .2s var(--spring), rotate .35s var(--spring), scale .35s var(--spring), background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+
+/* top nav gets the same springy lift + tilt as the bottom-left dock */
+.floating-nav .brand-pill.mag:hover { rotate: -2.5deg; scale: 1.05; }
+.floating-nav .nav-link.mag:hover { rotate: -3deg; scale: 1.08; }
+.floating-nav .nav-link.mag:active { scale: .94; }
+.floating-nav .email-pill.mag:hover { rotate: 1.5deg; scale: 1.04; }
+.floating-nav .copy-btn.mag:hover { rotate: -4deg; scale: 1.08; }
+.floating-nav .copy-btn.mag:active { scale: .92; }
 .konami-rain { position: fixed; top: -40px; z-index: 960; pointer-events: none; font-size: 28px; }
 
 /* ==========================================================================
