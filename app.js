@@ -1,16 +1,66 @@
-// 1. Copy email pill in floating nav
+// 0. Shared helpers (reduced-motion flag, confetti, floating emoji)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
+function confettiBurst(x, y, count = 22) {
+  if (prefersReducedMotion.matches) return;
+  const colors = ['#1f3dff', '#c8f169', '#ff66c4', '#141414', '#ffd23f'];
+  for (let i = 0; i < count; i++) {
+    const bit = document.createElement('span');
+    const size = 6 + Math.random() * 7;
+    bit.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${size}px;height:${size * 1.5}px;` +
+      `background:${colors[i % colors.length]};border-radius:2px;pointer-events:none;z-index:300;`;
+    document.body.appendChild(bit);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 150;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 60;
+    const anim = bit.animate(
+      [
+        { transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 720 - 360}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 140}px)) rotate(${Math.random() * 900 - 450}deg)`, opacity: 0 },
+      ],
+      { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' }
+    );
+    anim.onfinish = () => bit.remove();
+  }
+}
+
+function floatEmoji(x, y, emoji, count = 6) {
+  if (prefersReducedMotion.matches) return;
+  for (let i = 0; i < count; i++) {
+    const e = document.createElement('span');
+    e.textContent = emoji;
+    e.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:${16 + Math.random() * 14}px;pointer-events:none;z-index:300;`;
+    document.body.appendChild(e);
+    const dx = (Math.random() - 0.5) * 120;
+    const anim = e.animate(
+      [
+        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * 0.5}px), calc(-50% - 40px)) scale(1)`, opacity: 1, offset: 0.25 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% - ${110 + Math.random() * 90}px)) scale(.9) rotate(${dx / 4}deg)`, opacity: 0 },
+      ],
+      { duration: 1100 + Math.random() * 500, delay: i * 55, easing: 'ease-out', fill: 'backwards' }
+    );
+    anim.onfinish = () => e.remove();
+  }
+}
+
+// 1. Copy email pill in floating nav (turns green with a drawn check, like deckerj)
 const copyBtn = document.getElementById('copy-email-btn');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
     const email = copyBtn.dataset.email || 'ahamviraj@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
-      copyBtn.textContent = 'Copied \u2713';
+      copyBtn.classList.remove('copied');
+      void copyBtn.offsetWidth;
       copyBtn.classList.add('copied');
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-        copyBtn.classList.remove('copied');
-      }, 1800);
+      const r = copyBtn.getBoundingClientRect();
+      confettiBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
+      clearTimeout(copyBtn._t);
+      copyBtn._t = setTimeout(() => copyBtn.classList.remove('copied'), 1800);
     } catch {
       window.location.href = `mailto:${email}`;
     }
@@ -51,6 +101,7 @@ const stageData = {
     terminal: `$ vishare --discover\n> Scanning local subnet via mDNS...\n> Found peer: Pixel-Android (Quick Share proto)\n> Ready to pair.`,
     n1: 'Works on Windows & Linux without cloud uploads.',
     n2: 'Automated pytest suite + Windows installer.',
+    caption: "<strong>Spot the friction.</strong> <span>Every project starts as an annoyance I can't ignore. Here, a few of them.</span>",
   },
   vibecode: {
     title: "Let's See \u00b7 UnsaidTalks Hackathon",
@@ -60,6 +111,7 @@ const stageData = {
     terminal: `$ npm run dev\n> Next.js 16 + Tailwind v4 ready\n> Connected @google/genai + Supabase auth\n> Rapidly iterating UI flows...`,
     n1: 'Shipped full-stack MVP under hackathon clock.',
     n2: 'Clean TypeScript schemas with Zod validation.',
+    caption: "<strong>Vibe-code fast.</strong> <span>AI speeds up the typing; I decide what's worth building. The notes turn into tasks.</span>",
   },
   device: {
     title: 'Whats Vi App \u00b7 Jetpack Compose',
@@ -69,6 +121,7 @@ const stageData = {
     terminal: `$ ./gradlew :app:installDebug\n> Installing multi-module APK (app/core/design/engine)\n> Attached hidden WebView session\n> Reading Store state on device.`,
     n1: 'Tested directly on real Android hardware via ADB.',
     n2: 'Separated engine & design into clean Gradle modules.',
+    caption: "<strong>Test on real hardware.</strong> <span>Emulators lie. A real Android phone and an ADB cable don't.</span>",
   },
   ship: {
     title: "Vi's Quick Ball \u00b7 Open Source Release",
@@ -78,8 +131,28 @@ const stageData = {
     terminal: `$ git push origin main\n> LICENSE: GPL-3.0-only\n> Fastlane & F-Droid metadata ready\n> Repo live on github.com/ahamviraj/visquickball`,
     n1: 'Zero ads, zero trackers, clean overlay permissions.',
     n2: 'Documented for open-source contributors.',
+    caption: "<strong>Open source it.</strong> <span>Licence, docs, release. If it fixed my itch, it might fix yours.</span>",
   },
 };
+
+// Types the terminal output character by character when the stage changes
+let termTypeToken = 0;
+function typeTerminal(el, text) {
+  const token = ++termTypeToken;
+  if (!el) return;
+  if (prefersReducedMotion.matches) { el.textContent = text; return; }
+  el.textContent = '';
+  el.classList.add('typing');
+  let i = 0;
+  const step = () => {
+    if (token !== termTypeToken) return;
+    i = Math.min(i + 2, text.length);
+    el.textContent = text.slice(0, i);
+    if (i < text.length) setTimeout(step, 14);
+    else el.classList.remove('typing');
+  };
+  step();
+}
 
 const stageOrder = ['idea', 'vibecode', 'device', 'ship'];
 const stagePills = document.querySelectorAll('.stage-pill');
@@ -115,11 +188,23 @@ function setLabStage(key, progressPct = null) {
     labWindow.classList.add('stage-pulse');
   }
 
+  // the floating friction notes reorganise themselves per stage (CSS keys off this)
+  const labStageEl = document.getElementById('lab-stage');
+  if (labStageEl) labStageEl.dataset.stage = key;
+
+  const captionEl = document.getElementById('lab-caption');
+  if (captionEl && data.caption) {
+    captionEl.innerHTML = data.caption;
+    captionEl.classList.remove('swap');
+    void captionEl.offsetWidth;
+    captionEl.classList.add('swap');
+  }
+
   document.getElementById('lab-title').textContent = data.title;
   document.getElementById('lab-badge').textContent = data.badge;
   document.getElementById('lab-focus').textContent = data.focus;
   document.getElementById('lab-stack').textContent = data.stack;
-  document.getElementById('lab-terminal').textContent = data.terminal;
+  typeTerminal(document.getElementById('lab-terminal'), data.terminal);
   document.querySelector('#lab-note-1 p').textContent = data.n1;
   document.querySelector('#lab-note-2 p').textContent = data.n2;
 }
@@ -236,6 +321,9 @@ function startHold() {
       shippedCount += 1;
       shipCounter.textContent = `${shippedCount} build${shippedCount > 1 ? 's' : ''} shipped this session`;
       holdLabel.textContent = 'Shipped \u2713';
+      const hb = holdBtn.getBoundingClientRect();
+      confettiBurst(hb.left + hb.width / 2, hb.top + hb.height / 2, 30);
+      floatEmoji(hb.left + hb.width / 2, hb.top, '\ud83d\ude80', 4);
       setTimeout(resetHold, 900);
     }
   }, 30);
@@ -274,6 +362,8 @@ filterButtons.forEach((btn) => {
 });
 
 // 6. Auto-Layout Knolling Playground
+//    - scroll it into view and everything tidies itself (auto layout)
+//    - drag any chip to make a mess, click for a surprise, "Clean up" calls the vacuum
 const knollItems = {
   tools: [
     'Python', 'Kotlin', 'Jetpack Compose', 'TypeScript',
@@ -284,6 +374,14 @@ const knollItems = {
     'Local AI Models', 'Android Internals', 'mDNS Networking',
     'Gesture OS Control', 'Offline-First Apps', 'Open Source',
   ],
+};
+
+const knollEmoji = {
+  Python: '🐍', Kotlin: '🎯', 'Jetpack Compose': '🧩', TypeScript: '🔷',
+  'Next.js': '▲', OpenCV: '👁️', MediaPipe: '✋', Supabase: '⚡',
+  Docker: '🐳', 'Smali / ADB': '🔧', Termux: '📟', 'Vibe-Coding': '🎧',
+  'Local AI Models': '🧠', 'Android Internals': '🤖', 'mDNS Networking': '📡',
+  'Gesture OS Control': '🖱️', 'Offline-First Apps': '📴', 'Open Source': '🌍',
 };
 
 const knollQuips = {
@@ -308,26 +406,59 @@ const knollQuips = {
 };
 
 const knollCanvas = document.getElementById('knoll-canvas');
+const knollStage = document.getElementById('knoll-stage');
+const vacuumEl = document.getElementById('vacuum');
 const autoLayoutBtn = document.getElementById('auto-layout-btn');
 const cleanupBtn = document.getElementById('cleanup-btn');
 let currentMode = 'tools';
+let vacuumBusy = false;
 
 function updateCleanupVisibility() {
   if (!cleanupBtn || !knollCanvas) return;
-  const hasToasts = knollCanvas.querySelectorAll('.knoll-toast:not(.sweeping)').length > 0;
+  const hasToasts = knollCanvas.querySelectorAll('.knoll-toast:not(.sucked)').length > 0;
   cleanupBtn.classList.toggle('hidden', !hasToasts);
 }
 
+// A little cartoon vacuum rolls across the canvas and sucks up every toast it passes
 function sweepKnollToasts() {
   if (!knollCanvas) return;
-  const toasts = knollCanvas.querySelectorAll('.knoll-toast');
-  toasts.forEach((toast, idx) => {
-    setTimeout(() => {
-      toast.classList.add('sweeping');
-      setTimeout(() => toast.remove(), 360);
-    }, idx * 45);
-  });
+  const toasts = Array.from(knollCanvas.querySelectorAll('.knoll-toast'));
   if (cleanupBtn) cleanupBtn.classList.add('hidden');
+  if (toasts.length === 0 || vacuumBusy) return;
+
+  if (!vacuumEl || prefersReducedMotion.matches) {
+    toasts.forEach((t) => t.remove());
+    return;
+  }
+
+  vacuumBusy = true;
+  vacuumEl.classList.remove('run');
+  void vacuumEl.offsetWidth;
+  vacuumEl.classList.add('run');
+
+  const started = performance.now();
+  function tick() {
+    const vr = vacuumEl.getBoundingClientRect();
+    const mouthX = vr.left + vr.width * 0.18;
+    toasts.forEach((t) => {
+      if (t.classList.contains('sucked') || !t.isConnected) return;
+      const tr = t.getBoundingClientRect();
+      if (tr.left + tr.width / 2 >= mouthX - 10 && tr.left <= mouthX + 120) {
+        t.style.setProperty('--sx', `${mouthX - tr.left - tr.width / 2}px`);
+        t.style.setProperty('--sy', `${vr.bottom - tr.top - 40}px`);
+        t.classList.add('sucked');
+        setTimeout(() => t.remove(), 460);
+      }
+    });
+    if (performance.now() - started < 2400) requestAnimationFrame(tick);
+    else {
+      toasts.forEach((t) => t.remove());
+      vacuumEl.classList.remove('run');
+      vacuumBusy = false;
+      updateCleanupVisibility();
+    }
+  }
+  requestAnimationFrame(tick);
 }
 
 function spawnKnollToast(itemEl, label) {
@@ -354,25 +485,110 @@ function spawnKnollToast(itemEl, label) {
   toast.style.setProperty('--tr', `${tilt}deg`);
   knollCanvas.appendChild(toast);
 
-  const existing = knollCanvas.querySelectorAll('.knoll-toast:not(.sweeping)');
+  const existing = knollCanvas.querySelectorAll('.knoll-toast:not(.sucked)');
   if (existing.length > 8) {
     existing[0].remove();
   }
   updateCleanupVisibility();
 }
 
-function renderKnoll(mode) {
+// Each chip gets a random "mess" offset (used while Auto layout is off) plus a drag offset
+function attachKnollDrag(el, label) {
+  let startX = 0, startY = 0, baseX = 0, baseY = 0, moved = false, dragging = false;
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    baseX = parseFloat(el.style.getPropertyValue('--ox')) || 0;
+    baseY = parseFloat(el.style.getPropertyValue('--oy')) || 0;
+    el.setPointerCapture(e.pointerId);
+  });
+
+  el.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    if (!moved) {
+      moved = true;
+      el.classList.add('is-dragging');
+      // dragging makes a mess: leave Auto layout (without re-scattering the others)
+      if (knollCanvas.classList.contains('aligned')) setAutoLayout(false, { keepOffsets: true, keepMess: true });
+    }
+    el.style.setProperty('--ox', `${baseX + dx}px`);
+    el.style.setProperty('--oy', `${baseY + dy}px`);
+  });
+
+  const end = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    el.classList.remove('is-dragging');
+    try { el.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+    if (!moved) {
+      spawnKnollToast(el, label);
+      const r = el.getBoundingClientRect();
+      floatEmoji(r.left + r.width / 2, r.top, knollEmoji[label] || '✨', 5);
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+function randomMess() {
+  const sign = () => (Math.random() < 0.5 ? -1 : 1);
+  return {
+    mx: sign() * (10 + Math.random() * 26),
+    my: sign() * (6 + Math.random() * 34),
+    mr: sign() * (3 + Math.random() * 11),
+  };
+}
+
+function setAutoLayout(on, opts = {}) {
+  if (!knollCanvas) return;
+  knollCanvas.classList.toggle('aligned', on);
+  if (autoLayoutBtn) autoLayoutBtn.classList.toggle('active', on);
+  if (on && !opts.keepOffsets) {
+    knollCanvas.querySelectorAll('.knoll-item').forEach((el) => {
+      el.style.setProperty('--ox', '0px');
+      el.style.setProperty('--oy', '0px');
+    });
+  }
+  if (!on && !opts.keepMess) {
+    knollCanvas.querySelectorAll('.knoll-item').forEach((el) => {
+      const m = randomMess();
+      el.style.setProperty('--mx', `${m.mx}px`);
+      el.style.setProperty('--my', `${m.my}px`);
+      el.style.setProperty('--mr', `${m.mr}deg`);
+    });
+  }
+  if (on) sweepKnollToasts();
+}
+
+function renderKnoll(mode, startAligned = false) {
   if (!knollCanvas) return;
   knollCanvas.innerHTML = '';
+  knollCanvas.classList.toggle('aligned', startAligned);
+  if (autoLayoutBtn) autoLayoutBtn.classList.toggle('active', startAligned);
   updateCleanupVisibility();
-  const rotations = [-4, 3, -2, 4, -3, 2, -5, 3, -2, 4, -3, 2];
   knollItems[mode].forEach((label, idx) => {
-    const el = document.createElement('button');
-    el.type = 'button';
+    const el = document.createElement('div');
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
     el.className = 'knoll-item';
-    el.style.setProperty('--r', `${rotations[idx % rotations.length]}deg`);
-    el.innerHTML = `<span class="knoll-index">${String(idx + 1).padStart(2, '0')}</span>${label}`;
-    el.addEventListener('click', () => spawnKnollToast(el, label));
+    const m = randomMess();
+    el.style.setProperty('--mx', `${m.mx}px`);
+    el.style.setProperty('--my', `${m.my}px`);
+    el.style.setProperty('--mr', `${m.mr}deg`);
+    el.style.setProperty('--ox', '0px');
+    el.style.setProperty('--oy', '0px');
+    el.innerHTML = `<span class="knoll-index">${String(idx + 1).padStart(2, '0')}</span><span class="knoll-emoji" aria-hidden="true">${knollEmoji[label] || ''}</span>${label}`;
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spawnKnollToast(el, label); }
+    });
+    attachKnollDrag(el, label);
     knollCanvas.appendChild(el);
   });
 }
@@ -386,15 +602,13 @@ document.querySelectorAll('.seg-btn').forEach((btn) => {
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
     currentMode = btn.dataset.mode;
-    renderKnoll(currentMode);
+    renderKnoll(currentMode, knollCanvas.classList.contains('aligned'));
   });
 });
 
 if (autoLayoutBtn) {
   autoLayoutBtn.addEventListener('click', () => {
-    const isAligned = knollCanvas.classList.toggle('aligned');
-    autoLayoutBtn.classList.toggle('active', isAligned);
-    sweepKnollToasts();
+    setAutoLayout(!knollCanvas.classList.contains('aligned'));
   });
 }
 
@@ -402,7 +616,22 @@ if (cleanupBtn) {
   cleanupBtn.addEventListener('click', sweepKnollToasts);
 }
 
-renderKnoll(currentMode);
+renderKnoll(currentMode, false);
+
+// Scroll it into view -> everything tidies itself up (once), like deckerj's "scroll to tidy up"
+(function initKnollAutoTidy() {
+  if (!knollCanvas || !('IntersectionObserver' in window) || prefersReducedMotion.matches) {
+    setAutoLayout(true);
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((en) => en.isIntersecting)) {
+      io.disconnect();
+      setTimeout(() => setAutoLayout(true), 450);
+    }
+  }, { threshold: 0.55 });
+  io.observe(knollCanvas);
+})();
 
 // 7. Live IST Clock in Cobalt Footer
 function updateISTClock() {
@@ -471,12 +700,34 @@ loadGitHubPulse();
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  const navIndicator = document.getElementById('nav-indicator');
+  let activeNavLink = null;
+
+  // the dark "active" pill slides between links instead of snapping
+  function moveNavIndicator() {
+    if (!navIndicator) return;
+    if (!activeNavLink) {
+      navIndicator.classList.remove('on');
+      return;
+    }
+    navIndicator.style.width = `${activeNavLink.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${activeNavLink.offsetLeft}px)`;
+    navIndicator.classList.add('on');
+  }
+
   function setActiveNav(id) {
+    let found = null;
     navLinks.forEach((link) => {
       const isMatch = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('active', isMatch);
+      if (isMatch) found = link;
     });
+    if (found !== activeNavLink) {
+      activeNavLink = found;
+      moveNavIndicator();
+    }
   }
+  window.addEventListener('resize', moveNavIndicator, { passive: true });
 
   if (sections.length > 0 && 'IntersectionObserver' in window) {
     const visible = new Set();
@@ -637,15 +888,20 @@ loadGitHubPulse();
     }
   }
 
+  const heroEl = document.querySelector('.hero');
+
   function updateHeroParallax() {
     ticking = false;
     syncEdgeNav();
+    // feeds the drifting code snippets in the hero background
+    if (heroEl) heroEl.style.setProperty('--scroll-y', Math.round(window.scrollY));
     if (!portraitStage || !heroTrack) return;
 
     if (reducedMotion.matches) {
       portraitStage.style.setProperty('--glasses-p', '0');
       portraitStage.style.setProperty('--quote-out', '0');
       portraitStage.style.setProperty('--face-p', '0');
+      portraitStage.style.setProperty('--me-p', '0');
       renderParticles(0);
       setVanillaQuote(false);
       return;
@@ -670,6 +926,11 @@ loadGitHubPulse();
     portraitStage.style.setProperty('--glasses-p', glassesP.toFixed(4));
     portraitStage.style.setProperty('--quote-out', quoteOut.toFixed(4));
     portraitStage.style.setProperty('--face-p', faceP.toFixed(4));
+
+    // "That's me. Here's how I work." fades in once the glasses are gone, out before the face dissolves
+    const meIn = Math.min(Math.max((raw - 0.2) / 0.12, 0), 1);
+    const meOut = 1 - Math.min(Math.max((raw - 0.66) / 0.12, 0), 1);
+    portraitStage.style.setProperty('--me-p', Math.min(meIn, meOut).toFixed(4));
 
     setVanillaQuote(raw >= 0.3 && raw < 0.78);
     renderParticles(faceP);
@@ -740,6 +1001,7 @@ loadGitHubPulse();
       span.className = 'wm-char';
       span.textContent = ch;
       span.style.setProperty('--tilt', tilts[idx % tilts.length]);
+      span.style.setProperty('--i', idx);
       span.addEventListener('click', () => {
         span.classList.add('is-bounced');
         setTimeout(() => span.classList.remove('is-bounced'), 320);
@@ -757,3 +1019,251 @@ loadGitHubPulse();
     });
   }
 })();
+
+
+// ==========================================================================
+// 12. MOTION LAYER — doodles, stickers, word reveal, vault, tilt (deckerj-style)
+// ==========================================================================
+
+// 12a. Draw doodles / hand-written notes / section headings when they scroll into view
+(function initInViewReveals() {
+  const targets = document.querySelectorAll(
+    'svg.doodle, .hand-note, .sec-head, .lab-head, .footer-wordmark, .wm-glasses'
+  );
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach((t) => t.classList.add('in', 'drawn'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('in');
+        if (el.matches('svg.doodle')) el.classList.add('drawn');
+        io.unobserve(el);
+      });
+    },
+    { threshold: 0.35, rootMargin: '0px 0px -8% 0px' }
+  );
+  targets.forEach((t) => io.observe(t));
+})();
+
+// 12b. Pinned statement: words light up one by one as you scroll (pills pop in with a spring)
+(function initWordReveal() {
+  const aboutSection = document.getElementById('about');
+  const blocks = Array.from(document.querySelectorAll('[data-reveal-words]'));
+  if (!aboutSection || blocks.length === 0) return;
+
+  const words = [];
+  blocks.forEach((block) => {
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const parts = child.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const w = document.createElement('span');
+              w.className = 'w';
+              w.textContent = part;
+              words.push(w);
+              frag.appendChild(w);
+            }
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+          child.classList.add('w', 'w-pill');
+          words.push(child);
+        }
+      });
+    };
+    walk(block);
+  });
+
+  let lit = -1;
+  function paint(count) {
+    if (count === lit) return;
+    lit = count;
+    words.forEach((w, i) => w.classList.toggle('on', i < count));
+  }
+
+  if (prefersReducedMotion.matches) { paint(words.length); return; }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const rect = aboutSection.getBoundingClientRect();
+    const scrollable = aboutSection.offsetHeight - window.innerHeight;
+    if (scrollable <= 40) { paint(words.length); return; }
+    // starts lighting up as the section reaches the top, finished at ~70% of the pinned scroll
+    const raw = clamp01((-rect.top + window.innerHeight * 0.55) / (scrollable * 0.72 + window.innerHeight * 0.55));
+    paint(Math.round(raw * words.length));
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req, { passive: true });
+  update();
+})();
+
+// 12c. Draggable stickers with a little scroll parallax
+(function initStickers() {
+  const stickers = Array.from(document.querySelectorAll('.sticker[data-drag]'));
+  if (stickers.length === 0) return;
+
+  stickers.forEach((el) => {
+    let sx = 0, sy = 0, bx = 0, by = 0, moved = false, down = false;
+    el.addEventListener('pointerdown', (e) => {
+      down = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+      bx = parseFloat(el.style.getPropertyValue('--dx')) || 0;
+      by = parseFloat(el.style.getPropertyValue('--dy')) || 0;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 4) return;
+      moved = true;
+      el.classList.add('dragging');
+      el.style.setProperty('--dx', `${bx + dx}px`);
+      el.style.setProperty('--dy', `${by + dy}px`);
+    });
+    const end = (e) => {
+      if (!down) return;
+      down = false;
+      el.classList.remove('dragging');
+      try { el.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+      if (!moved) {
+        el.classList.remove('wiggle');
+        void el.offsetWidth;
+        el.classList.add('wiggle');
+        const r = el.getBoundingClientRect();
+        confettiBurst(r.left + r.width / 2, r.top + r.height / 2, 10);
+      }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  });
+
+  if (prefersReducedMotion.matches) return;
+  let ticking = false;
+  function parallax() {
+    ticking = false;
+    const vh = window.innerHeight;
+    stickers.forEach((el) => {
+      const factor = parseFloat(el.dataset.par) || 0;
+      const host = el.parentElement.getBoundingClientRect();
+      const offset = (host.top + host.height / 2 - vh / 2) * factor;
+      el.style.setProperty('--par', `${offset.toFixed(1)}px`);
+    });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req, { passive: true });
+  parallax();
+})();
+
+// 12d. The vault: hackathons & competitions sit behind a (very guessable) password
+(function initVault() {
+  const vault = document.getElementById('vault');
+  const form = document.getElementById('vault-form');
+  const input = document.getElementById('vault-input');
+  const hint = document.getElementById('vault-hint');
+  const sub = document.getElementById('vault-sub');
+  const reveal = document.getElementById('vault-reveal');
+  const padlock = document.getElementById('padlock');
+  if (!vault || !form || !input) return;
+
+  const secrets = ['ahamviraj', 'ahamveeraj', 'veeraj', 'veeraj dayal', 'vishare', 'palmrig', 'open sesame'];
+  if (reveal) { reveal.setAttribute('aria-hidden', 'true'); reveal.inert = true; }
+  const hintOriginal = hint ? hint.innerHTML : '';
+
+  function unlock() {
+    vault.classList.add('is-open');
+    if (reveal) { reveal.removeAttribute('aria-hidden'); reveal.inert = false; }
+    const r = padlock.getBoundingClientRect();
+    confettiBurst(r.left + r.width / 2, r.top + r.height / 3, 40);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = input.value.trim().toLowerCase();
+    if (secrets.includes(val)) {
+      unlock();
+    } else {
+      form.classList.remove('shake');
+      void form.offsetWidth;
+      form.classList.add('shake');
+      if (sub) sub.textContent = 'nope, try again.';
+      if (hint) {
+        hint.classList.add('bad');
+        hint.innerHTML = 'wrong password. hint: it’s literally my GitHub handle.';
+        setTimeout(() => {
+          hint.classList.remove('bad');
+          hint.innerHTML = hintOriginal;
+          if (sub) sub.textContent = 'for now.';
+        }, 2600);
+      }
+    }
+  });
+
+  // little peek: the shackle wiggles when you focus the field
+  input.addEventListener('focus', () => {
+    padlock.classList.remove('peek');
+    void padlock.offsetWidth;
+    padlock.classList.add('peek');
+    setTimeout(() => padlock.classList.remove('peek'), 700);
+  });
+})();
+
+// 12e. Soft 3D tilt on the craft cards
+(function initTilt() {
+  if (prefersReducedMotion.matches || !window.matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.craft-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transitionDelay = '0ms';
+      card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-3px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+})();
+
+// 12f. Footer: glasses land on the first letter of the wordmark, letters spring up
+(function initFooterGlasses() {
+  const glasses = document.getElementById('wm-glasses');
+  const wordmark = document.getElementById('footer-wordmark');
+  if (!glasses || !wordmark) return;
+
+  function place() {
+    const first = wordmark.querySelector('.wm-char');
+    if (!first) return;
+    // offsetLeft/Top ignore the letters' in-flight translate animation (getBoundingClientRect would not)
+    const host = glasses.parentElement;
+    const rel = first.offsetParent === host ? 0 : 1;
+    const left = first.offsetLeft + (rel ? wordmark.offsetLeft : 0);
+    const top = first.offsetTop + (rel ? wordmark.offsetTop : 0);
+    const fs = parseFloat(getComputedStyle(first).fontSize) || 120;
+    const cw = first.offsetWidth;
+    const w = Math.max(70, Math.min(cw * 1.5, 190));
+    glasses.style.setProperty('--gw', `${w}px`);
+    glasses.style.setProperty('--gx', `${left + cw * 0.12}px`);
+    glasses.style.setProperty('--gy', `${top + fs * 0.2 - w * 0.38 + 8}px`);
+  }
+  place();
+  window.addEventListener('resize', place, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+
+// 12g. Fonts change link widths: re-seat the sliding nav pill once they're loaded
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => window.dispatchEvent(new Event('resize')));
+}
