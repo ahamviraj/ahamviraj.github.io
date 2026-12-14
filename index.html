@@ -2,7 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var r = document.documentElement.classList; r.add('js');
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('intro-seen')) {
+          r.add('is-loading', 'hold-anim');
+          setTimeout(function () { r.remove('is-loading', 'hold-anim'); }, 6000); // failsafe
+        }
+      } catch (e) { /* storage blocked: just skip the intro */ }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veeraj Dayal — Student Developer &amp; Vibe-Coder</title>
   <meta name="description" content="Veeraj Dayal (ahamviraj) — Student Developer building Android apps, Python computer vision tools, cross-platform networking, and AI web apps from Lucknow, India." />
@@ -24,8 +35,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./fun.css" />
 </head>
 <body>
+  <!-- intro loader (first visit per tab) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-glasses" src="./assets/glasses.png" alt="" width="150" height="57" />
+      <div class="loader-count"><span id="loader-num">0</span><i>%</i></div>
+      <div class="loader-bar"><b id="loader-fill"></b></div>
+      <p class="loader-line" id="loader-line">warming up the compiler&hellip;</p>
+    </div>
+  </div>
+  <!-- page-wipe used when jumping between sections -->
+  <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <canvas id="doodle-canvas" aria-hidden="true"></canvas>
+  <!-- scroll progress: a hand-drawn line with a rocket climbing it -->
+  <div class="scroll-line" id="scroll-line" aria-hidden="true">
+    <svg viewBox="0 0 20 1000" preserveAspectRatio="none" fill="none"><path class="sl-track" d="M10 0C2 60 18 120 10 180S2 300 10 360 18 480 10 540 2 660 10 720s8 120 0 180l0 100" /><path class="sl-fill" id="sl-fill" pathLength="1" d="M10 0C2 60 18 120 10 180S2 300 10 360 18 480 10 540 2 660 10 720s8 120 0 180l0 100" /></svg>
+    <span class="sl-rocket" id="sl-rocket">&#128640;</span>
+  </div>
+  <!-- little control dock -->
+  <div class="fun-dock" id="fun-dock" role="toolbar" aria-label="Playful extras">
+    <button type="button" id="dock-draw" aria-pressed="false" title="Doodle on the page (Esc to stop)"><i aria-hidden="true">&#9999;&#65039;</i><span>Doodle</span></button>
+    <button type="button" id="dock-surprise" title="Random repo, random minigame"><i aria-hidden="true">&#127922;</i><span>Surprise me</span></button>
+    <button type="button" id="dock-games" aria-pressed="true" title="Minigames gate the repo links. Turn off to open repos directly."><i aria-hidden="true">&#127918;</i><span id="dock-games-label">Games on</span></button>
+    <span class="dock-score" id="dock-score" title="Repos unlocked via minigames">&#127942; 0/0</span>
+  </div>
+  <div class="fun-toasts" id="fun-toasts" aria-live="polite"></div>
   <!-- Floating 3-Cluster Pill Navigation -->
   <header class="floating-nav" id="nav">
     <div class="nav-wrap">
@@ -409,6 +446,7 @@
     </section>
 
     <!-- Selected Work + Dark Overlapping Feature -->
+    <div class="ticker ticker-lime" data-ticker data-dir="-1" aria-hidden="true"><div class="ticker-track"></div></div>
     <section id="work" class="work-section">
       <div class="wrap">
         <div class="sec-head">
@@ -638,6 +676,7 @@
     </section>
 
     <!-- Knolling / Auto-Layout Playground -->
+    <div class="ticker ticker-ink" data-ticker data-dir="1" aria-hidden="true"><div class="ticker-track"></div></div>
     <section id="stack" class="play-section">
       <div class="wrap">
         <div class="sec-head">
@@ -755,5 +794,7 @@
   </footer>
 
   <script src="./app.js"></script>
+  <script src="./fun.js"></script>
+  <script src="./games.js"></script>
 </body>
 </html>
