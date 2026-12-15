@@ -179,3 +179,82 @@ body.drawing #doodle-canvas { pointer-events: auto; touch-action: none; }
   .ticker-track { transform: none !important; }
   .scroll-line, .fun-dock { animation: none; }
 }
+
+/* =====================================================================
+   MOBILE / TABLET — menu, touch targets, safe areas
+   ===================================================================== */
+.menu-btn { display: none; cursor: pointer; font: 700 .8rem var(--body); gap: 8px; padding: 4px 14px 4px 12px; }
+.menu-bars { display: grid; gap: 4px; width: 18px; }
+.menu-bars i { display: block; height: 2.5px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--spring), opacity .2s; transform-origin: center; }
+.nav-open .menu-bars i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-open .menu-bars i:nth-child(2) { opacity: 0; }
+.nav-open .menu-bars i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.menu-btn:hover { rotate: -2deg; scale: 1.05; background: var(--lime); }
+.floating-nav { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+@media (max-width: 900px) {
+  .floating-nav .email-pill { margin-left: auto; }
+  .floating-nav .menu-btn { display: inline-flex; }
+  .floating-nav .center-nav {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+    position: absolute; top: 58px; left: 20px; right: 20px; height: auto; padding: 12px; border-radius: 26px;
+    max-width: 520px; margin-left: auto;
+    opacity: 0; visibility: hidden; pointer-events: none; translate: 0 -10px; scale: .97; transform-origin: top right;
+    transition: opacity .25s var(--ease), translate .35s var(--spring), scale .35s var(--spring), visibility 0s .35s;
+  }
+  .nav-open .floating-nav .center-nav, .floating-nav.nav-open .center-nav { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; scale: 1; transition-delay: 0s; }
+  .floating-nav .center-nav .nav-indicator { display: none; }
+  .floating-nav .center-nav .nav-link { display: flex; align-items: center; justify-content: center; min-height: 46px; color: var(--ink); border: 2px solid var(--ink); border-radius: 16px; background: #fff; font-size: .95rem; text-align: center; }
+  .floating-nav .center-nav .nav-link.active, .floating-nav .center-nav .nav-link[aria-current="true"] { background: var(--brand); color: #fff; }
+  .floating-nav .center-nav .nav-cv { grid-column: 1 / -1; background: var(--lime); }
+  .nav-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(20, 20, 20, .28); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 640px) {
+  .floating-nav { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .floating-nav .center-nav { left: 12px; right: 12px; max-width: none; top: 56px; }
+  .menu-label { display: none; }
+  .menu-btn { padding: 4px 12px; }
+  .email-text { max-width: 96px; }
+  .brand-name { display: none; }
+  .brand-pill { padding: 4px 5px; }
+}
+@media (max-width: 380px) { .email-text { display: none; } .email-pill { padding-left: 4px; } }
+
+/* hero note sits in flow on small screens */
+@media (max-width: 900px) {
+  .portrait-stage .handwritten-note { position: static !important; rotate: -2deg; margin: 10px auto 4px; max-width: 80%; }
+}
+
+/* dock: safe-area + auto-hide while scrolling down on small screens */
+.fun-dock { transition: translate .35s var(--spring), opacity .3s; }
+@media (max-width: 640px) {
+  .fun-dock { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .fun-dock.tucked { translate: -50% 140%; opacity: 0; }
+}
+
+/* touch: keep vertical page scroll alive over draggable things; bigger hit areas */
+@media (pointer: coarse) {
+  .knoll-item, .sticker { touch-action: pan-y; }
+  .nav-link, .stage-pill, .filter-btn, .mini-action-btn, .g-pill, .recent-chip, .copy-btn, .fun-dock button { min-height: 40px; }
+  .stage-pill, .filter-btn, .mini-action-btn, .g-pill, .recent-chip { padding-top: 8px; padding-bottom: 8px; display: inline-flex; align-items: center; }
+  .card-foot a, .hack-item a, .back-top-pill { position: relative; }
+  .card-foot a::before, .hack-item a::before, .back-top-pill::before { content: ""; position: absolute; inset: -12px -8px; }
+  .floating-nav .pill-cluster:hover, .mag:hover { rotate: none; scale: none; }
+}
+
+/* landscape tablets: keep lab side-notes clear of the window */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .lab-stage .mockup-window { width: 68%; }
+  .float-note { width: 140px; font-size: .78rem; }
+}
+/* short landscape phones */
+@media (max-height: 480px) and (orientation: landscape) {
+  .lab-section { min-height: 0; }
+  .fun-dock { bottom: 8px; }
+}
+@media (pointer: coarse) {
+  .seg-btn { min-height: 40px; }
+  .footer-credit-link, .hn-footer a { position: relative; }
+  .footer-credit-link::before { content: ""; position: absolute; inset: -12px -8px; }
+}

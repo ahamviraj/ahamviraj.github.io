@@ -363,3 +363,19 @@
     console.log('%cpsst: ↑ ↑ ↓ ↓ ← → ← → B A', 'font:600 13px monospace;color:#1f3dff');
   })();
 })();
+
+
+/* ---------- mobile: tuck the dock away while scrolling down ---------- */
+(() => {
+  const dock = document.getElementById('fun-dock');
+  if (!dock) return;
+  let last = window.scrollY, tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, d = y - last;
+      if (Math.abs(d) > 8) { dock.classList.toggle('tucked', d > 0 && y > 200 && innerWidth <= 640 && !document.querySelector('.arcade')); last = y; }
+      tick = false;
+    });
+  }, { passive: true });
+})();

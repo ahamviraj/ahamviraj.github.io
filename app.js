@@ -1267,3 +1267,28 @@ loadGitHubPulse();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => window.dispatchEvent(new Event('resize')));
 }
+
+
+/* ---------- 13. mobile menu ---------- */
+(() => {
+  const nav = document.getElementById('nav');
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('primary-nav');
+  if (!nav || !btn || !panel) return;
+  const scrim = document.createElement('div');
+  scrim.className = 'nav-scrim';
+  document.body.appendChild(scrim);
+  const mq = window.matchMedia('(max-width: 900px)');
+  const set = (open) => {
+    nav.classList.toggle('nav-open', open);
+    document.body.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!nav.classList.contains('nav-open')));
+  scrim.addEventListener('click', () => set(false));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('nav-open')) { set(false); btn.focus(); } });
+  mq.addEventListener('change', () => set(false));
+  document.addEventListener('click', (e) => { if (nav.classList.contains('nav-open') && !nav.contains(e.target)) set(false); });
+})();
